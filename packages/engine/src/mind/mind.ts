@@ -33,20 +33,25 @@ export interface MindSetup {
   groups: readonly number[];
   /** Places shown again during recall. */
   back: readonly number[];
-  /** How tightly words stick to their place. 0 is not at all. */
+  /**
+   * How tightly words stick to their place. 0 is not at all. The words in one place share it,
+   * so a crowded place helps each of its words less (Watkins and Watkins, 1975).
+   */
   stick: number;
 }
 
 /** The words one simulated person remembers, in order, as indexes into the study list. */
 export function remember(s: MindSetup, rng: Rng, p: MindParams = FITTED): number[] {
-  const n = s.groups.length, places = Math.max(-1, ...s.groups) + 1, D = n + 2 + places, trace: Float64Array[] = [], strength = new Float64Array(n);
+  const n = s.groups.length, places = Math.max(-1, ...s.groups) + 1, D = n + 2 + places, trace: Float64Array[] = [], lens: number[] = [], strength = new Float64Array(n);
   const time = new Float64Array(D); time[n] = 1;
-  const keep = Math.sqrt(1 - p.drift * p.drift), len = 1 / Math.sqrt(1 + s.stick * s.stick);
+  const keep = Math.sqrt(1 - p.drift * p.drift), stick = Array.from({ length: places }, (_, g) => (2 * s.stick) / s.groups.filter((x) => x === g).length);
   for (let i = 0; i < n; i++) {
     for (let k = 0; k < D; k++) time[k] *= keep;
     time[i] += p.drift;
-    const c = time.slice(); for (let k = 0; k < D; k++) c[k] *= len;
-    if (s.groups[i] >= 0) c[n + 2 + s.groups[i]] = s.stick * len;
+    const g = s.groups[i], tie = g < 0 ? 0 : stick[g], len = 1 / Math.sqrt(1 + tie * tie), c = time.slice();
+    for (let k = 0; k < D; k++) c[k] *= len;
+    if (g >= 0) c[n + 2 + g] = tie * len;
+    lens.push(len);
     trace.push(c);
     strength[i] = (1 + p.first * Math.exp(-p.fade * i)) * Math.exp(p.uneven * rng.normal());
   }
@@ -57,13 +62,13 @@ export function remember(s: MindSetup, rng: Rng, p: MindParams = FITTED): number
   for (let tries = 0; tries < n * 3; tries++) {
     if (rng.float() < Math.min(1, p.stop * Math.exp(p.tire * out.length))) break;
     q.set(now);
-    if (s.back.length) q[n + 2 + s.back[Math.floor((tries / 5)) % s.back.length]] = s.stick;
+    if (s.back.length) { const g = s.back[Math.floor(tries / 5) % s.back.length]; q[n + 2 + g] = stick[g]; }
     let total = 0;
     for (let i = 0; i < n; i++) { let d = 0.02; const c = trace[i]; for (let k = 0; k < D; k++) d += c[k] * q[k]; a[i] = Math.pow(d * strength[i], p.focus); total += a[i]; }
     let u = rng.float() * total, w = 0; while (w < n - 1 && (u -= a[w]) > 0) w++;
     if (done[w]) continue; // it came to mind again, and was not written down again
     done[w] = 1; out.push(w);
-    let size = 0; for (let k = 0; k < n + 2; k++) { now[k] = now[k] * Math.sqrt(1 - p.pull * p.pull) + (trace[w][k] / len + (k === w ? p.ahead : 0)) * p.pull; size += now[k] * now[k]; }
+    let size = 0; for (let k = 0; k < n + 2; k++) { now[k] = now[k] * Math.sqrt(1 - p.pull * p.pull) + (trace[w][k] / lens[w] + (k === w ? p.ahead : 0)) * p.pull; size += now[k] * now[k]; }
     size = 1 / Math.sqrt(size); for (let k = 0; k < n + 2; k++) now[k] *= size;
   }
   return out;
