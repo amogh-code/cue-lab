@@ -70,7 +70,7 @@ export function hero(openTest: () => void): HTMLElement {
     say.textContent = 'Pull to play again';
     swap(glass, h('div', { class: 'reveal' },
       h('p', { class: 'big' }, gain ? `The places gave you ${gain} more.` : first.size >= 7 ? 'You hardly needed the places.' : 'The places gave you nothing new.'),
-      h('div', { class: 'frames' }, order.map((p, i) => { const w = words[i], on = first.has(w), lit = later.has(w); return h('figure', { class: on ? 'on' : lit ? 'lit' : 'off', style: `--i:${i}` }, h('img', { src: `places/${p}.webp`, alt: '' }), h('figcaption', null, w)); })),
+      h('div', { class: 'frames' }, order.map((p, i) => { const w = words[i], lit = later.has(w) && back.includes(i), on = !lit && (first.has(w) || later.has(w)); return h('figure', { class: on ? 'on' : lit ? 'lit' : 'off', style: `--i:${i}` }, h('img', { src: `places/${p}.webp`, alt: '' }), h('figcaption', null, w)); })),
       h('p', { class: 'small' }, 'But a second try always helps, so this game cheats. The real test can\'t.'),
       h('button', { type: 'button', class: 'btn main', on: { click: openTest } }, 'Take the real test')));
   }
