@@ -15,8 +15,6 @@
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "preact",
     "types": ["node"]
   },
   "include": ["packages/engine/src", "packages/engine/test", "apps/web/src", "apps/cli"]

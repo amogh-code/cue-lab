@@ -4,8 +4,8 @@
  */
 export const PROTOCOL = 1;
 
-export type Modality = 'music' | 'place' | 'smell' | 'rooms';
-export const MODALITIES: readonly Modality[] = ['music', 'place', 'smell', 'rooms'];
+export type Modality = 'music' | 'place' | 'smell';
+export const MODALITIES: readonly Modality[] = ['music', 'place', 'smell'];
 
 /**
  * cue      Study with cues. At recall, half of them come back.
@@ -13,8 +13,6 @@ export const MODALITIES: readonly Modality[] = ['music', 'place', 'smell', 'room
  * plain    No cue at any point.
  */
 export type RoundKind = 'cue' | 'control' | 'plain';
-
-export type Delay = 'short' | 'overnight';
 
 export const WORDS_PER_ROUND = 16;
 
@@ -25,14 +23,11 @@ export const TIMING = {
   smellLeadMs: 12000,
   wordMs: 3500,
   /** Mental arithmetic between study and recall, so nobody recites from working memory. */
-  sumsMs: 30000,
-  recallMs: 80000,
+  sumsMs: 20000,
+  recallMs: 60000,
   /** How long each returning cue stays before the next one takes over. */
-  segmentMs: 20000,
+  segmentMs: 15000,
 } as const;
-
-/** Overnight recall opens and closes this many hours after study. */
-export const OVERNIGHT = { openHours: 8, closeHours: 40 } as const;
 
 export const PLACES = [
   'reef', 'dunes', 'pines', 'city', 'library', 'terraces', 'mars', 'harbour',
@@ -45,6 +40,3 @@ export const TUNES = [
   'drift', 'bossa', 'synthwave', 'pizzicato', 'gamelan', 'brass', 'flute', 'lofi',
 ] as const;
 export type TuneFamily = (typeof TUNES)[number];
-
-/** The two spots of a rooms session. */
-export const SPOTS = ['first', 'second'] as const;

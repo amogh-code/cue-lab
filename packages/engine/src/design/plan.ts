@@ -2,7 +2,7 @@ import { Rng } from '../core/rng.ts';
 import { sha256Hex } from '../core/sha256.ts';
 import { matchedLists, sessionWords } from '../words/lists.ts';
 import { familyDistance } from './distances.ts';
-import { PLACES, SPOTS, TIMING, TUNES, WORDS_PER_ROUND, type Delay, type Modality, type RoundKind } from './protocol.ts';
+import { PLACES, TIMING, TUNES, WORDS_PER_ROUND, type Modality, type RoundKind } from './protocol.ts';
 
 /** Everything needed to rebuild a session. Nothing here identifies a person. */
 export interface SessionKey {
@@ -11,7 +11,6 @@ export interface SessionKey {
   /** How many sessions this person did before, of any kind. Decides which words come up. */
   index: number;
   modality: Modality;
-  delay: Delay;
   /** How many sessions of this modality this person did before. Decides words per cue. */
   nth: number;
   seed: string;
@@ -20,7 +19,7 @@ export interface SessionKey {
 }
 
 export interface CueRef {
-  /** Which place, tune, scent or spot. */
+  /** Which place, tune or scent. */
   family: string;
   /** Which variation of it. */
   seed: string;
@@ -44,45 +43,38 @@ export interface SessionPlan {
   rounds: RoundPlan[];
 }
 
-const LOADS = [2, 4, 8] as const;
-
 /**
  * Words per cue for a person's nth session. Every run of three sessions holds
- * each load once, in random order. Two scents or two rooms can only make two
- * groups, so those always carry eight words each.
+ * each load once. Most people do a single session, so the two loads where
+ * cues should help most come first, in random order. Two scents can only make
+ * two groups, so those always carry eight words each.
  */
 export function loadFor(person: string, modality: Modality, nth: number): number {
-  if (modality === 'smell' || modality === 'rooms') return 8;
-  return new Rng(person, 'load', modality, Math.floor(nth / 3)).shuffle(LOADS)[nth % 3];
+  if (modality === 'smell') return 8;
+  const k = nth % 3;
+  return k === 2 ? 8 : new Rng(person, 'load', modality, Math.floor(nth / 3)).shuffle([2, 4] as const)[k];
 }
 
 export function planSession(key: SessionKey): SessionPlan {
-  const { person, index, modality, delay, nth, seed, scents = [] } = key;
-  const overnight = delay === 'overnight';
-  const kinds: RoundKind[] =
-    overnight ? ['cue']
-    : modality === 'rooms' ? ['cue', 'cue']
-    : modality === 'smell' && scents.length < 4 ? ['cue', 'plain']
-    : ['cue', 'control', 'plain'];
+  const { person, index, modality, nth, seed, scents = [] } = key;
+  const kinds: RoundKind[] = modality === 'smell' && scents.length < 4 ? ['cue', 'plain'] : ['cue', 'control', 'plain'];
   if (modality === 'smell' && scents.length !== 2 && scents.length !== 4) {
     throw new Error('A smell session needs two or four scents');
   }
   const order = new Rng(seed, 'order').shuffle(kinds);
 
   const load = loadFor(person, modality, nth);
-  const size = overnight ? 24 : WORDS_PER_ROUND;
-  const perCue = overnight ? (load * 3) / 2 : load;
-  const count = size / perCue;
+  const count = WORDS_PER_ROUND / load;
 
-  const words = sessionWords(person, index).slice(0, size * order.length);
-  const lists = matchedLists(words, words.length / perCue, new Rng(seed, 'lists'));
+  const words = sessionWords(person, index).slice(0, WORDS_PER_ROUND * order.length);
+  const lists = matchedLists(words, words.length / load, new Rng(seed, 'lists'));
 
   const cueSets = chooseCues(key, count, order.filter((k) => k !== 'plain').length);
   const rounds = order.map((kind, r): RoundPlan => {
     const cues = kind === 'plain' ? Array.from({ length: count }, () => null) : cueSets.shift()!;
     return {
       kind,
-      load: perCue,
+      load,
       cues,
       groups: lists.slice(r * count, (r + 1) * count).map((l) => l.map((w) => w.text)),
       cued: kind === 'cue' ? drawCued(seed, r, count) : [],
@@ -109,9 +101,6 @@ function drawCued(seed: string, round: number, count: number): number[] {
 function chooseCues(key: SessionKey, count: number, rounds: number): CueRef[][] {
   const rng = new Rng(key.seed, 'cues');
   const variation = (r: number, i: number) => `${key.seed.slice(0, 12)}.${r}.${i}`;
-  if (key.modality === 'rooms') {
-    return Array.from({ length: rounds }, () => rng.shuffle(SPOTS).map((family) => ({ family, seed: '' })));
-  }
   if (key.modality === 'smell') {
     const scents = rng.shuffle(key.scents!);
     return Array.from({ length: rounds }, (_, r) => scents.slice(r * 2, r * 2 + 2).map((family) => ({ family, seed: '' })));

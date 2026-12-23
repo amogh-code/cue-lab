@@ -5,7 +5,7 @@ import { PLACES, TIMING, TUNES } from '../src/design/protocol.ts';
 import { cueAt, loadFor, planSession, studyTimetable, sums, type SessionKey } from '../src/design/plan.ts';
 
 const key = (over: Partial<SessionKey> = {}): SessionKey =>
-  ({ person: 'p', index: 0, modality: 'place', delay: 'short', nth: 0, seed: 's', ...over });
+  ({ person: 'p', index: 0, modality: 'place', nth: 0, seed: 's', ...over });
 const SCENTS = ['coffee', 'orange', 'clove', 'soap'];
 
 test('the same key always gives the same plan', () => {
@@ -54,6 +54,7 @@ test('exactly one group of each neighbouring pair is cued, by a fair coin', () =
 test('each run of three sessions holds every load once', () => {
   for (const person of ['a', 'b', 'c']) for (let block = 0; block < 5; block++) {
     assert.deepEqual([0, 1, 2].map((k) => loadFor(person, 'music', block * 3 + k)).sort(), [2, 4, 8]);
+    assert.equal(loadFor(person, 'music', block * 3 + 2), 8);
   }
 });
 
@@ -64,26 +65,6 @@ test('smell uses the kit without repeating a scent, and shrinks to two rounds wi
   const two = planSession(key({ modality: 'smell', scents: SCENTS.slice(0, 2) }));
   assert.deepEqual(two.rounds.map((r) => r.kind).sort(), ['cue', 'plain']);
   assert.throws(() => planSession(key({ modality: 'smell', scents: ['one'] })));
-});
-
-test('rooms are two cue rounds over two spots', () => {
-  const plan = planSession(key({ modality: 'rooms' }));
-  assert.deepEqual(plan.rounds.map((r) => r.kind), ['cue', 'cue']);
-  for (const r of plan.rounds) {
-    assert.deepEqual(r.cues.map((c) => c!.family).sort(), ['first', 'second']);
-    assert.equal(r.cued.length, 1);
-  }
-});
-
-test('overnight sessions are one round of twenty-four words', () => {
-  for (const nth of [0, 1, 2]) {
-    const plan = planSession(key({ delay: 'overnight', nth }));
-    assert.equal(plan.rounds.length, 1);
-    const r = plan.rounds[0];
-    assert.equal(r.groups.flat().length, 24);
-    assert.equal(r.groups.length % 2, 0);
-    assert.equal(r.cued.length, r.groups.length / 2);
-  }
 });
 
 test('the study timetable is gapless and equal across round kinds', () => {
