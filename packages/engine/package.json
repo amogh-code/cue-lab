@@ -1,0 +1,12 @@
+{
+  "name": "@cue-lab/engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Randomiser, cue generators, recall scorer, memory model and statistics for Cue Lab. No dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  }
+}

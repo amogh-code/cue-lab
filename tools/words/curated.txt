@@ -1,0 +1,26 @@
+# Hand-picked concrete, picturable, emotionally neutral nouns.
+# Left out on purpose: anything the cue generators can show, play or ask you to
+# smell (sea, snow, piano, coffee, soap...), weapons, illness, religion, and
+# words whose first meaning differs between countries.
+# Format: category: word word word
+clothing: shirt jacket coat skirt sweater scarf glove sock belt pocket button sleeve collar zipper apron robe shawl blouse sandal slipper sneaker boot helmet bonnet vest cloak uniform costume tuxedo headband mitten shorts cardigan hood gown shoelace buckle veil wig crown mask goggles bangle turban
+jewellery: necklace bracelet earring brooch pendant medal locket emerald ruby diamond pearl jade
+bags: purse wallet handbag backpack suitcase briefcase satchel sack basket parcel package envelope crate barrel trunk
+kitchen: cup plate bowl fork spoon knife kettle saucepan skillet oven stove fridge freezer toaster blender grill tray jar bottle flask jug mug napkin straw whisk ladle spatula sieve grater peeler thermos pitcher saucer chopstick bucket sponge cooker sink funnel cork lid teaspoon lunchbox mixer tongs
+furniture: chair sofa couch stool bench table bed pillow blanket quilt mattress cradle crib cushion curtain carpet rug mirror clock drawer wardrobe cupboard cabinet closet vase hammock recliner pillowcase
+household: key lock hinge ladder broom mop duster vacuum towel bathtub comb brush razor scissors needle thread thimble hanger hook tile chimney fence gate stairs railing ceiling pipe radiator heater battery plug socket switch cable wire doorknob doorbell matchbox ashtray lighter candle doormat padlock latch faucet plunger lightbulb
+tools: hammer nail screw wrench pliers drill axe hatchet shovel spade rake hoe chisel anvil rope chain pulley lever crowbar sandpaper ruler compass magnet tripod toolbox chainsaw sickle trowel bolt wedge clamp motor engine gear pump hose nozzle valve turbine furnace scaffold hacksaw paperclip
+stationery: pen pencil crayon eraser stapler stamp postcard folder paper ink chalk marker calendar magazine newspaper ticket passport poster receipt ribbon sticker label badge trophy globe map scroll diploma crossword
+gadgets: printer laptop camera headset antenna projector robot hourglass pendulum bandage pill syringe crutch cane wand glasses telephone treadmill megaphone stretcher
+play: ball balloon doll puppet teddy marble dice domino seesaw skate scooter racket hoop frisbee dart arrow net dumbbell chess football puzzle jigsaw saddle
+vehicles: bicycle motorbike truck taxi van jeep wagon cart carriage ambulance airplane parachute stroller wheel trailer bulldozer tractor trolley limousine forklift tricycle unicycle
+mammals: dog cat horse cow goat sheep pig rabbit mouse rat squirrel fox wolf bear lion tiger leopard cheetah panther elephant giraffe zebra monkey gorilla panda koala kangaroo deer moose buffalo donkey hedgehog hamster beaver otter badger bull calf lamb llama raccoon porcupine weasel ferret hyena antelope jackal mongoose chipmunk gazelle armadillo hippo rhino yak pony mule bison skunk baboon
+reptiles: lizard snake tortoise frog toad crocodile snail worm iguana alligator cobra gecko chameleon
+birds: eagle hawk falcon owl parrot peacock pigeon dove sparrow crow raven swan goose duck hen rooster ostrich flamingo vulture robin canary feather nest beak egg magpie pheasant partridge quail stork emu toucan
+insects: ant bee beetle spider mosquito butterfly wasp cockroach dragonfly scorpion flea web cocoon beehive termite cobweb
+fruit: apple banana mango grape cherry peach pear plum melon coconut papaya kiwi fig apricot guava raspberry pineapple blueberry avocado almond walnut peanut cashew chestnut raisin olive cranberry lychee pistachio hazelnut pecan nectarine
+vegetables: potato tomato carrot cabbage pumpkin cucumber spinach broccoli celery lettuce radish turnip bean corn lentil chickpea okra asparagus artichoke yam leek
+dishes: bread cheese butter honey pizza pasta noodle sandwich salad soup pie cake cookie biscuit pancake waffle muffin burger sausage yogurt pudding jelly jam syrup candy popcorn pretzel cracker pickle ketchup rice flour cereal porridge dumpling pastry loaf sugar salt milk juice toast omelette doughnut meatball spaghetti samosa kebab cupcake brownie croissant macaroni burrito
+plants: seed oak lily tulip daisy sunflower ivy vine moss fern acorn thorn wheat hay willow orchid twig log stump clover reed root thistle dandelion marigold hedge shrub bonsai
+materials: cotton leather silk velvet wool denim linen copper bronze steel plastic rubber wax clay brick cement plaster granite ivory gold silver foil cardboard glue paint tar gravel pebble stone charcoal firewood lace wicker canvas asphalt porcelain plywood timber
+objects: flag banner statue fountain throne cage leash kennel horseshoe scarecrow mailbox hydrant billboard escalator tapestry mosaic ornament figurine wreath shield tent torch gavel parasol totem pedestal turnstile podium
