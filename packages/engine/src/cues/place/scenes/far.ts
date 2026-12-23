@@ -59,14 +59,14 @@ export const orchard: BuildScene = (k, r) => {
 /** Outside a space station, a ringed planet filling the view. */
 export const orbit: BuildScene = (k, r, fresh) => {
   const n = makeNoise(r), glows: Glow[] = [];
-  const R = 62, cx = -28, cy = -30, cz = -150, bands = [0xe8b98a, 0xc77b58, 0xf3d6a6, 0xa65a4d, 0xe09a68, 0xf7e4c4]; // planet
+  const R = 62, cx = -28, cy = -30, cz = -150, bands = [0xd98f5e, 0xa14a3a, 0xe8b880, 0x7c3340, 0xc9704a, 0xf0d2a4]; // planet
   k.at(cx, cy, cz, 0, 1, () => {
-    for (let i = 0; i < 44; i++) for (let j = 0; j < 60; j++) {
-      const P = (a: number, b: number): Vec3 => { const p = (a / 44) * Math.PI, t = (b / 60) * TAU; return [Math.sin(p) * Math.cos(t) * R, Math.cos(p) * R, Math.sin(p) * Math.sin(t) * R]; };
-      const q = (i / 44) * 15 + n(j * 0.35, i * 0.25) * 1.5, b = Math.floor(q), c = mix(bands[((b % 6) + 6) % 6], bands[(((b + 1) % 6) + 6) % 6], q - b), a = P(i, j), e = P(i, j + 1), f = P(i + 1, j + 1), g = P(i + 1, j), N = (v: Vec3): Vec3 => [v[0] / R, v[1] / R, v[2] / R];
+    for (let i = 0; i < 90; i++) for (let j = 0; j < 90; j++) {
+      const P = (a: number, b: number): Vec3 => { const p = (a / 90) * Math.PI, t = (b / 90) * TAU; return [Math.sin(p) * Math.cos(t) * R, Math.cos(p) * R, Math.sin(p) * Math.sin(t) * R]; };
+      const q = (i / 90) * 17 + fbm(n, 40 + Math.cos((j / 90) * TAU) * 5, i * 0.12 + Math.sin((j / 90) * TAU) * 5) * 1.6, b = Math.floor(q), c = mix(bands[((b % 6) + 6) % 6], bands[(((b + 1) % 6) + 6) % 6], q - b), a = P(i, j), e = P(i, j + 1), f = P(i + 1, j + 1), g = P(i + 1, j), N = (v: Vec3): Vec3 => [v[0] / R, v[1] / R, v[2] / R];
       k.tri(a, e, f, { color: c }, [0, 0, 0], [N(a), N(e), N(f)]); k.tri(a, f, g, { color: c }, [0, 0, 0], [N(a), N(f), N(g)]);
     }
-    k.at(0, 0, 0, 0.3, 1, () => { for (let i = 0; i < 26; i++) { if (i === 15 || i === 16) continue; const a = 78 + i * 2.6, c = mix(0xd9b48a, 0xfff0d8, r.float()); for (let j = 0; j < 96; j++) { const t0 = (j / 96) * TAU, t1 = ((j + 1) / 96) * TAU; k.quad([Math.cos(t0) * a, 0, Math.sin(t0) * a], [Math.cos(t1) * a, 0, Math.sin(t1) * a], [Math.cos(t1) * (a + 2.3), 0, Math.sin(t1) * (a + 2.3)], [Math.cos(t0) * (a + 2.3), 0, Math.sin(t0) * (a + 2.3)], { color: c, emit: 0.1 + r.float() * 0.05 }); } } }, 0.32, 0.22);
+    k.at(0, 0, 0, 0.3, 1, () => { for (let i = 0; i < 26; i++) { if (i === 15 || i === 16) continue; const a = 78 + i * 2.2, c = mix(0x9c6a5a, 0xf2d8b0, r.float()); for (let j = 0; j < 96; j++) { const t0 = (j / 96) * TAU, t1 = ((j + 1) / 96) * TAU; k.quad([Math.cos(t0) * a, 0, Math.sin(t0) * a], [Math.cos(t1) * a, 0, Math.sin(t1) * a], [Math.cos(t1) * (a + 2.25), 0, Math.sin(t1) * (a + 2.25)], [Math.cos(t0) * (a + 2.25), 0, Math.sin(t0) * (a + 2.25)], { color: c, emit: 0.1 + r.float() * 0.05 }); } } }, 0.32, 0.22);
   });
   k.ball(58, 34, -170, 8, { color: 0xb9c3d6, vary: 0.2 }, [1, 1, 1], 0.02, 12); k.ball(24, 40, -190, 3.4, { color: 0x7fd0c9, vary: 0.2 }, [1, 1, 1], 0.02, 9);
   const wheel = fresh(); // station
@@ -143,7 +143,7 @@ export const train: BuildScene = (k, r, fresh) => {
   ];
   return {
     sky: { low: 0xffd9a0, mid: 0xf7a5a0, high: 0x6f86d6, clouds: 0.45, cloudColor: 0xffd9d0, sunSize: 1.2 }, sun: { dir: [0.9, 0.32, -0.45], color: 0xffc27a, power: 2.7 }, ambient: { up: 0xf0c9a0, down: 0xb5744a, power: 0.72 },
-    fog: { color: 0xf3bfae, density: 0.0035, toSun: 0.6 }, camera: { eye: [-0.75, 1.55, 0.9], look: [1.1, 1.42, -3.6], fov: 64, sway: [0.05, 0.03, 0.05], period: 6 }, shadow: 12, movers, glows,
+    fog: { color: 0xf3bfae, density: 0.0035, toSun: 0.6 }, camera: { eye: [-1.05, 1.62, 0.7], look: [1.5, 1.45, -1.75], fov: 66, sway: [0.05, 0.03, 0.05], period: 6 }, shadow: 12, movers, glows,
     particles: [{ count: 40, box: [4, 3, 8], speed: [0.02, 0.02, 0.01], wander: 0.2, size: 0.006, color: 0xffe9c0, shape: 'glow', center: [0, 1.6, -3] }],
   };
 };

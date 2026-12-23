@@ -6,10 +6,18 @@
   "license": "MIT",
   "author": "Amogh Sai Krishnan (https://amogh-code.github.io/)",
   "homepage": "https://amogh-code.github.io/cue-lab/",
-  "repository": { "type": "git", "url": "git+https://github.com/amogh-code/cue-lab.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amogh-code/cue-lab.git"
+  },
   "type": "module",
-  "engines": { "node": ">=22.18" },
-  "workspaces": ["packages/engine", "apps/web"],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/engine",
+    "apps/web"
+  ],
   "scripts": {
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
@@ -17,5 +25,9 @@
     "test": "node --test \"packages/engine/test/*.test.ts\"",
     "e2e": "node apps/web/e2e/run.mjs",
     "cue": "node apps/cli/cue.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
   }
 }

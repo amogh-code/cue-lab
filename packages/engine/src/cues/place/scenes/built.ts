@@ -27,7 +27,7 @@ export const city: BuildScene = (k, r) => {
       k.box(0, 0, 0, d - 0.15, h, w, { color: mix(0x2a2d4d, 0x5b3f66, r.float()), vary: 0.08 });
       windows(k, r, d - 0.4, h, w, { cols: 3, rows: Math.floor(h / 2.4), lit: 0.42, color: r.pick([0xffd27a, 0xffb45e, 0xa9dcff]), dark: 0x161a30, y0: 3.8 });
       const c = r.pick(neon); // shop
-      k.box(0, 0.2, w / 2, d * 0.74, 2.4, 0.12, { color: mix(c, 0xffffff, 0.55), emit: 0.8 }); k.box(0, 2.9, w / 2 + 0.6, d * 0.85, 0.18, 1.3, { color: c, emit: 0.25 });
+      k.box(0, 0.2, w / 2, d * 0.74, 2.4, 0.12, { color: mix(c, 0xffc46a, 0.65), emit: 0.62 }); k.box(0, 2.9, w / 2 + 0.6, d * 0.85, 0.18, 1.3, { color: c, emit: 0.25 });
       for (let q = 0; q < 4; q++) k.box(-d * 0.27 + q * d * 0.18, 0.2, w / 2 + 0.1, 0.08, 2.4, 0.1, { color: 0x23243a });
       if (r.bool(0.85)) { const sh = r.range(3, 6), y = r.range(4, 6), c2 = r.pick(neon); k.box(d * 0.3, y, w / 2 + 0.75, 0.22, sh, 1.2, { color: 0x15172b }); for (let g = 0; g < Math.floor(sh / 1.1); g++) glyph(k, r, d * 0.3 - 0.14, y + 0.3 + g * 1.1, w / 2 + 0.75, c2, 1); }
       if (r.bool(0.7)) { const c3 = r.pick(neon); k.box(0, 3.3, w / 2 + 0.1, d * 0.7, 0.9, 0.14, { color: 0x15172b }); for (let g = 0; g < 3; g++) glyph(k, r, -d * 0.2 + g * d * 0.2, 3.4, w / 2 + 0.2, c3, 0); }
@@ -44,10 +44,17 @@ export const city: BuildScene = (k, r) => {
     particles: [{ count: 700, box: [16, 12, 22], speed: [0.6, -11, 0.4], wander: 0, size: 0.022, color: 0xbcd0ff, shape: 'streak' }],
   };
 };
-/** A made-up neon sign letter: strokes on a grid, belonging to no real script. */
+/** A neon sign: rings, arrows, stars and zigzags rather than letters, so it belongs to no real script. */
 function glyph(k: Kit, r: Rng, x: number, y: number, z: number, color: number, side: 0 | 1): void {
-  const p = { color: mix(color, 0xffffff, 0.35), emit: 1 };
-  for (let i = 0; i < 4; i++) { const v = r.bool(), a = r.int(3) * 0.28 - 0.28, b = r.int(2) * 0.36, w = v ? 0.09 : 0.62, h = v ? 0.76 : 0.09; if (side) { k.box(x, y + (v ? 0 : b), z + (v ? a : 0), 0.05, h, w, p); k.box(x + 0.28, y + (v ? 0 : b), z + (v ? a : 0), 0.05, h, w, p); } else k.box(x + (v ? a : 0), y + (v ? 0 : b), z, w, h, 0.05, p); }
+  const p = { color: mix(color, 0xffffff, 0.12), emit: 1 };
+  const shapes: Vec3[][] = [
+    Array.from({ length: 13 }, (_, i) => [Math.cos((i / 12) * TAU) * 0.36, 0.42 + Math.sin((i / 12) * TAU) * 0.36, 0] as Vec3),
+    Array.from({ length: 11 }, (_, i) => { const a = (i / 10) * TAU + Math.PI / 2, q = i % 2 ? 0.17 : 0.42; return [Math.cos(a) * q, 0.42 + Math.sin(a) * q, 0] as Vec3; }),
+    [[-0.38, 0.1, 0], [-0.13, 0.75, 0], [0.13, 0.1, 0], [0.38, 0.75, 0]], [[-0.36, 0.76, 0], [0, 0.42, 0], [0.36, 0.76, 0]], [[0, 0.8, 0], [0.38, 0.42, 0], [0, 0.04, 0], [-0.38, 0.42, 0], [0, 0.8, 0]],
+    [[-0.4, 0.42, 0], [0.4, 0.42, 0], [0.12, 0.72, 0], [0.4, 0.42, 0], [0.12, 0.12, 0]],
+  ];
+  const s = r.pick(shapes);
+  if (side) for (const dx of [0, 0.28]) k.at(x + dx, y, z, Math.PI / 2, 1, () => k.tube(s, () => 0.05, p, 4)); else k.at(x, y, z, 0, 1, () => k.tube(s, () => 0.05, p, 4));
 }
 
 /** A tall old library with a fire and drifting dust. */

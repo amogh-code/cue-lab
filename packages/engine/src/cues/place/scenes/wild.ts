@@ -44,8 +44,8 @@ export const reef: BuildScene = (k, r, fresh) => {
   for (const s of [1, -1]) { g.tri([0.6, 0, s * 0.6], [0.1, 0.15, s * 2.1], [-0.1, 0, s * 0.7], { color: 0x8c9a55 }); g.tri([-0.8, 0, s * 0.5], [-1.5, 0.05, s * 1.0], [-1.05, 0, s * 0.3], { color: 0x8c9a55 }); }
   movers.push({ mesh: g.mesh(), pose: (t: number) => { const a = t * 0.11 + 4.1; return place(Math.cos(a) * 5, 3.4 + Math.sin(t * 0.4) * 0.3, -8.5 + Math.sin(a) * 2.6, -a - Math.PI / 2, 0, Math.sin(t * 1.5) * 0.12); } });
   return {
-    sky: { low: 0x04395e, mid: 0x0d83ad, high: 0x7fe3ea, mode: 'water' }, sun: { dir: [0.25, 1, 0.3], color: 0xc8f6ff, power: 2.3 }, ambient: { up: 0x5fc4de, down: 0x1b5876, power: 1.15 },
-    fog: { color: 0x0b6c96, density: 0.034, toSun: 0.1 }, camera: { eye: [0, 1.9, 3], look: [0, 1.5, -8], fov: 60, sway: [0.7, 0.2, 0.3] }, shadow: 18, movers,
+    sky: { low: 0x04395e, mid: 0x0d83ad, high: 0x7fe3ea, mode: 'water' }, sun: { dir: [0.25, 1, 0.3], color: 0xf2fff2, power: 2.4 }, ambient: { up: 0xa9dbe2, down: 0x6a7f8e, power: 1.0 },
+    fog: { color: 0x0b6c96, density: 0.026, toSun: 0.1 }, camera: { eye: [0, 1.9, 3], look: [0, 1.5, -8], fov: 60, sway: [0.7, 0.2, 0.3] }, shadow: 18, movers,
     particles: [{ count: 170, box: [26, 12, 26], speed: [0.05, 0.14, 0.03], wander: 0.4, size: 0.028, color: 0xd8ffff, shape: 'dot' }],
   };
 };
@@ -61,8 +61,8 @@ export const dunes: BuildScene = (k, r) => {
     k.tube(pts, (t) => 3.6 - Math.sin(t * Math.PI) * 1.7, { color: 0x9c4a2b, top: 0xc3683a, vary: 0.35 }, 7);
   });
   for (let i = 0; i < 6; i++) { // caravan on a ridge
-    const x = 3 + i * 3.6, z = -26 - i * 1.4, y = ground(x, z);
-    k.at(x, y, z, 0.35, 1.05, () => {
+    const x = 1 + i * 5, z = -24 - i * 1.6, y = ground(x, z);
+    k.at(x, y, z, 0.35, 1.5, () => {
       const c = { color: mix(0x6b3f24, 0xa8713f, r.float()), vary: 0.12 };
       for (const [a, b] of [[-0.7, 0.25], [-0.7, -0.25], [0.7, 0.25], [0.7, -0.25]]) k.tube([[a, 1.7, b], [a + r.range(-0.15, 0.15), 0.8, b], [a + r.range(-0.3, 0.3), 0, b]], () => 0.1, c, 5);
       k.ball(0, 2, 0, 0.75, c, [1.5, 0.8, 0.75], 0.03, 6); k.ball(0, 2.6, 0, 0.42, c, [1, 1.1, 0.8], 0, 5);
@@ -112,7 +112,7 @@ export const terraces: BuildScene = (k, r) => {
   const n = makeNoise(r), STEP = 1.7;
   const raw = (x: number, z: number) => smooth(-8, -80, z) * 22 + smooth(8, 46, Math.abs(x + 4)) * 17 + (n(x * 0.045, z * 0.045)) * 5.5 - 1;
   const ground = (x: number, z: number) => { const h = raw(x, z) / STEP, i = Math.floor(h), f = h - i; return (i + smooth(0.8, 1, f)) * STEP + (f > 0.68 && f < 0.8 ? 0.22 : 0); };
-  k.land(130, 250, ground, (x, z, y, s) => { const f = (raw(x, z) / STEP) % 1; if (s > 0.12) return mix(0x5c4a24, 0x4e8a2b, n(x * 0.8, z * 0.8)); return (Math.floor(y / STEP) + Math.floor(n(x * 0.05, z * 0.05) * 4)) % 3 === 0 ? mix(0x9adfe2, 0xd6f4e8, f) : mix(0x46b83a, 0xb6e63c, clamp(f * 1.2 + n(x * 0.2, z * 0.2) * 0.4 - 0.2)); }, { cz: -46, vary: 0.05 });
+  k.land(130, 250, ground, (x, z, y, s) => { const f = (raw(x, z) / STEP) % 1; if (s > 0.12) return mix(0x5f5a22, 0x5fa52e, 0.35 + n(x * 0.8, z * 0.8) * 0.6); return (Math.floor(y / STEP) + Math.floor(n(x * 0.05, z * 0.05) * 4)) % 3 === 0 ? mix(0x9adfe2, 0xd6f4e8, f) : mix(0x46b83a, 0xb6e63c, clamp(f * 1.2 + n(x * 0.2, z * 0.2) * 0.4 - 0.2)); }, { cz: -46, vary: 0.05 });
   for (let i = 0; i < 2600; i++) { const x = r.range(-22, 22), z = r.range(-36, 4), h = raw(x, z) / STEP; if (h - Math.floor(h) > 0.66) continue; const y = ground(x, z), a = r.float() * TAU, t = r.range(0.25, 0.6); if ((Math.floor(y / STEP) + Math.floor(n(x * 0.05, z * 0.05) * 4)) % 3 === 0 && r.bool(0.7)) continue; k.tri([x - 0.09, y, z], [x + 0.09, y, z], [x + Math.cos(a) * 0.2, y + t, z + Math.sin(a) * 0.2], { color: 0x2f9a35, top: 0xd4f35a, sway: 0.15 }, [0, 0, 1]); }
   const palm = (x: number, z: number, h: number) => k.at(x, ground(x, z) - 0.2, z, r.float() * TAU, 1, () => {
     const lean = r.range(0.4, 1.6); k.tube(Array.from({ length: 6 }, (_, i) => [lean * (i / 5) ** 2, (h * i) / 5, 0] as Vec3), (t) => 0.24 - t * 0.09, { color: 0x6d5236, top: 0xa08a5c, vary: 0.2, sway: 0.1 }, 6);
@@ -124,17 +124,17 @@ export const terraces: BuildScene = (k, r) => {
   for (let i = 0; i < 4; i++) { const x = r.range(-6, 6), z = r.range(-16, -7), y = ground(x, z); k.at(x, y, z, r.float() * TAU, 0.9, () => { k.box(0, 0.5, 0, 0.42, 0.8, 0.3, { color: r.pick([0xe0364b, 0x2764c9, 0xf7b51d]) }); k.cyl(0.12, 1.45, 0, 0.55, 0.02, 0.36, { color: 0xe9cf8a }, 10); k.box(0, 0, 0, 0.3, 0.55, 0.26, { color: 0x2b3350 }); }); }
   return {
     sky: { low: 0xe6f7ef, mid: 0x9bdcf0, high: 0x3b93da, clouds: 0.72, sunSize: 0.9 }, sun: { dir: [0.5, 0.62, -0.35], color: 0xfff3cf, power: 2.5 }, ambient: { up: 0xb4e2ee, down: 0x5f8a44, power: 0.85 },
-    fog: { color: 0xcdeee6, density: 0.0085, toSun: 0.6 }, camera: { eye: [0, ground(0, 6) + 6.2, 9], look: [-1, 5.4, -22], fov: 54, sway: [1.2, 0.3, 0.4] }, shadow: 42,
+    fog: { color: 0xcdeee6, density: 0.0055, toSun: 0.6 }, camera: { eye: [0, ground(0, 6) + 6.2, 9], look: [-1, 5.4, -22], fov: 54, sway: [1.2, 0.3, 0.4] }, shadow: 42,
     particles: [{ count: 40, box: [40, 12, 40], speed: [0.5, 0.1, 0.2], wander: 1.6, size: 0.05, color: 0xffffff, shape: 'petal' }],
   };
 };
 
 /** A cave with a still lake, crystals and a hole in the roof. */
 export const cavern: BuildScene = (k, r) => {
-  const n = makeNoise(r), floor = (x: number, z: number) => -1.6 + smooth(7, 17, Math.hypot(x * 0.95, z + 13)) * 7 + fbm(n, x * 0.16, z * 0.16) * 2;
+  const n = makeNoise(r), floor = (x: number, z: number) => -2 + smooth(7, 17, Math.hypot(x * 0.95, z > -13 ? 0 : z + 13)) * 8 + fbm(n, x * 0.16, z * 0.16) * 2;
   k.land(60, 80, floor, (_x, _z, y, s) => mix(mix(0x3c2d5e, 0x6b4d8e, clamp(y * 0.15 + 0.2)), 0x2a1f47, clamp(s * 1.5)), { cz: -13, vary: 0.16 });
-  k.land(60, 60, (x, z) => 13 - Math.hypot(x, z + 13) * 0.42 + fbm(n, x * 0.13 + 30, z * 0.13) * 4 + (Math.hypot(x - 1.5, z + 17) < 3.4 ? 30 : 0), () => 0x4a3768, { cz: -13, vary: 0.2 });
-  for (let i = 0; i < 90; i++) { const a = r.float() * TAU, d = Math.sqrt(r.float()) * 18, x = Math.cos(a) * d, z = -13 + Math.sin(a) * d, L = r.range(0.8, 4.4); if (Math.hypot(x - 1.5, z + 17) < 5) continue; k.cyl(x, 14 - Math.hypot(x, z + 13) * 0.42 - L, z, 0.02, r.range(0.25, 0.7), L + 2, { color: 0x8a68b5, top: 0x46335f, vary: 0.2 }, 6); }
+  k.land(60, 60, (x, z) => 13 - Math.hypot(x, z > -13 ? 0 : z + 13) * 0.42 + fbm(n, x * 0.13 + 30, z * 0.13) * 4 + (Math.hypot(x - 1.5, z + 17) < 3.4 ? 30 : 0), () => 0x4a3768, { cz: -13, vary: 0.2 });
+  for (let i = 0; i < 90; i++) { const a = r.float() * TAU, d = Math.sqrt(r.float()) * 18, x = Math.cos(a) * d, z = -13 + Math.sin(a) * d, L = r.range(0.8, 4.4); if (Math.hypot(x - 1.5, z + 17) < 5 || z > -5) continue; k.cyl(x, 14 - Math.hypot(x, z > -13 ? 0 : z + 13) * 0.42 - L, z, 0.02, r.range(0.25, 0.7), L + 2, { color: 0x8a68b5, top: 0x46335f, vary: 0.2 }, 6); }
   for (let i = 0; i < 40; i++) { const a = r.float() * TAU, d = r.range(9, 17), x = Math.cos(a) * d, z = -13 + Math.sin(a) * d; if (z > -3) continue; k.cyl(x, floor(x, z) - 0.3, z, r.range(0.3, 0.9), 0.05, r.range(0.8, 4), { color: 0x4a3768, top: 0x8f6fb8, vary: 0.2 }, 7); }
   const glows: Glow[] = [], cols = [0x2ff3e0, 0xff4fc3, 0x7a7dff, 0x9dff6a];
   for (let i = 0; i < 22; i++) {
@@ -142,8 +142,7 @@ export const cavern: BuildScene = (k, r) => {
     for (let j = 0; j < 7; j++) k.at(x + r.range(-0.6, 0.6), y - 0.2, z + r.range(-0.6, 0.6), r.float() * TAU, 1, () => { const h = r.range(0.8, 3), w = r.range(0.14, 0.34); k.cyl(0, 0, 0, w, w * 0.85, h, { color: c, top: mix(c, 0xffffff, 0.4), emit: 0.5, gloss: 1 }, 6); k.cyl(0, h, 0, w * 0.85, 0, w * 2, { color: mix(c, 0xffffff, 0.5), emit: 0.6, gloss: 1 }, 6); }, r.range(-0.6, 0.6), r.range(-0.6, 0.6));
     glows.push({ at: [x, y + 1.1, z], size: 3.2, color: c, power: 0.28 });
   }
-  k.quad([-2, 26, -17], [5, 26, -17], [3.4, -1, -16], [-0.6, -1, -16], { color: 0x9fd6ff, emit: 0.04 });
-  glows.push({ at: [1.5, 11, -17], size: 9, color: 0xa9e4ff, power: 0.5 });
+  for (let i = 0; i < 9; i++) glows.push({ at: [1.5 + i * 0.05, 12.5 - i * 1.5, -17 + i * 0.12], size: 5.4 - i * 0.24, color: 0x9fdcff, power: 0.17 - i * 0.012 });
   k.at(-1.6, -0.62, -9.4, 0.7, 1, () => { k.tube([[-1.8, 0.45, 0], [-0.9, 0.08, 0], [0, 0, 0], [0.9, 0.08, 0], [1.8, 0.45, 0]], (t) => 0.12 + Math.sin(t * Math.PI) * 0.4, { color: 0xb5722f, top: 0xe0a04a }, 7); k.box(0, 0.35, 0, 0.28, 0.7, 0.28, { color: 0xffd98a, emit: 0.9 }); });
   glows.push({ at: [-1.6, 0, -9.4], size: 2.4, color: 0xffb648, power: 0.75, flicker: 1 });
   return {

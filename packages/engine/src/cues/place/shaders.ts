@@ -64,7 +64,7 @@ void main(){
   if(uCaustic>0.){ float k=pow(1.-abs(vnoise(vPos.xz*.9+uTime*.35)-vnoise(vPos.xz*1.1-uTime*.3+7.)),14.); c+=vCol.rgb*uSunCol*k*uCaustic*max(n.y,0.)*sh; }
   vec3 hv=normalize(v+uSunDir); c+=uSunCol*pow(max(dot(n,hv),0.),mix(12.,90.,vGloss))*vGloss*sh*1.2;
   c+=vGloss*.22*pow(1.-max(dot(n,v),0.),4.)*amb;
-  c=mix(c,vCol.rgb*2.4,vCol.a);
+  c=mix(c,vCol.rgb*1.7,vCol.a);
   c=fogged(c,vPos);
   o=vec4(uLinear>.5?c/(1.+c):tone(c)+grain(),1.);
 }`;
