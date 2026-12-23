@@ -1,0 +1,114 @@
+{
+  "title": "Cue Lab",
+  "words": "Memory cues",
+  "what": [
+    "Can a place, a tune or a smell bring a memory back? Pull the lever on a toy picture viewer and find out on your own mind.",
+    "It is a real experiment, open to any adult. Words appear inside little 3D worlds, a coin decides which worlds come back, and you see what came back with them.",
+    "Published studies disagree about the answer, so the page never promises that cues work."
+  ],
+  "pictures": [
+    {
+      "src": "shots/viewer.jpg",
+      "say": "Pull the lever"
+    },
+    {
+      "src": "shots/word.jpg",
+      "say": "Remember the word"
+    },
+    {
+      "src": "shots/mind.jpg",
+      "say": "Pull a place, wake its words"
+    },
+    {
+      "src": "shots/study.jpg",
+      "say": "Guess what really happened"
+    },
+    {
+      "src": "shots/places.jpg",
+      "say": "16 places to step into"
+    }
+  ],
+  "use": [
+    "Pull the lever and remember each word. It takes a minute.",
+    "Take the real test with a place, a tune or a smell. It takes seven minutes.",
+    "Pull on the mind in the middle of the page and watch its words light up.",
+    "Drag the missing bar in six famous experiments, then see the truth."
+  ],
+  "built": [
+    "Every place is drawn and every tune is played by code as you watch, with no photos, recordings or language models.",
+    "One random seed deals the whole test. Its fingerprint is shown before you start and the seed afterwards, so anyone can check that the coin was fair. The hard part was making a comparison that stays honest however often people look at the results.",
+    "A marker forgives typos. On 282 lists typed by real people it was within 0.15 words a list of the researchers' own marks.",
+    "The mind you can pull on is a small memory model fitted to those same lists. It matches how people jump from word to word, and matches less well which places in the list they remember."
+  ],
+  "stack": [
+    {
+      "name": "TypeScript",
+      "why": "the whole engine and the page, with nothing else needed to run"
+    },
+    {
+      "name": "WebGL 2",
+      "why": "draws the 16 places with shadows, water and weather"
+    },
+    {
+      "name": "Web Audio",
+      "why": "plays the tunes that the built-in composer writes"
+    },
+    {
+      "name": "esbuild",
+      "why": "packs the page into a few small files"
+    },
+    {
+      "name": "GitHub Actions",
+      "why": "checks each result people send and adds it to the open data"
+    }
+  ],
+  "research": [
+    {
+      "text": "Divers recalled more words in the place where they learned them. This is the famous result the page lets you guess.",
+      "source": "Godden and Baddeley, Context-dependent memory in two natural environments, 1975",
+      "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01468.x"
+    },
+    {
+      "text": "The diver result did not show up when it was tried again, so the page treats the question as open.",
+      "source": "Murre, The Godden and Baddeley (1975) experiment on context-dependent memory on land and underwater: a replication, 2021",
+      "url": "https://doi.org/10.1098/rsos.200724"
+    },
+    {
+      "text": "Film scenes brought back far more words when each scene had only a few. That is why the test varies the number of words per cue.",
+      "source": "Smith and Manzano, Video context-dependent recall, 2010",
+      "url": "https://doi.org/10.3758/BRM.42.1.292"
+    },
+    {
+      "text": "Coloured screens and virtual rooms mostly did nothing, a warning against promising too much.",
+      "source": "Wälti, Woolley and Wenderoth, Reinstating memories with virtual contexts, 2019",
+      "url": "https://doi.org/10.1371/journal.pone.0214540"
+    },
+    {
+      "text": "Across 33 studies and 2,177 people, bringing the setting back helped a little. This is the page's fairest summary.",
+      "source": "Symeonidou, Emmer, Wulff and Kuhlmann, Context reinstatement effects in younger and older adults' memory: a meta-analysis, 2026",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41525397/"
+    },
+    {
+      "text": "Its open data, 282 typed recall lists, tested the marker and tuned the made-up mind.",
+      "source": "Vaknin, Raz-Groman, Scheuer and Sadeh, Contextual reinstatement affects semantic organization, 2023",
+      "url": "https://doi.org/10.3389/fpsyg.2023.1199039"
+    },
+    {
+      "text": "Rose scent helped pupils only when it was also there while they slept.",
+      "source": "Neumann, Oberhauser and Kornmeier, How odor cues help to optimize learning during sleep in a real life-setting, 2020",
+      "url": "https://doi.org/10.1038/s41598-020-57613-7"
+    },
+    {
+      "text": "Remembering a word brings back its moment, which pulls up its neighbours. The made-up mind works this way.",
+      "source": "Howard and Kahana, A distributed representation of temporal context, 2002",
+      "url": "https://doi.org/10.1006/jmps.2001.1388"
+    }
+  ],
+  "limits": [
+    "Nobody has taken part yet, so it has no results of its own.",
+    "One visit is a noisy hint about you, not a measurement.",
+    "It was tested in a desktop browser set to phone sizes, not on real phones.",
+    "A picture on a screen is a weak kind of place, and smells depend on your kitchen.",
+    "No ethics board has reviewed it. It is a hobby project for adults."
+  ]
+}

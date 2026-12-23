@@ -15,7 +15,8 @@
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node"],
+    "paths": { "@engine/*": ["./packages/engine/src/*"] }
   },
-  "include": ["packages/engine/src", "packages/engine/test", "apps/web/src", "apps/cli"]
+  "include": ["packages/engine/src", "packages/engine/test", "apps/web/src", "tools"]
 }

@@ -1,0 +1,33 @@
+name: Collect a result
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  collect:
+    if: startsWith(github.event.issue.title, 'Cue Lab result')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Check, mark and add up
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: node tools/collect/collect.ts add > said.txt && cat said.txt
+      - name: Save the open data
+        run: |
+          git config user.name "Cue Lab"
+          git config user.email "cue-lab@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Add a result" && git pull --rebase && git push)
+      - name: Answer and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file said.txt
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"

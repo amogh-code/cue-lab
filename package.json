@@ -23,8 +23,7 @@
     "build": "npm run build -w apps/web",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"packages/engine/test/*.test.ts\"",
-    "e2e": "node apps/web/e2e/run.mjs",
-    "cue": "node apps/cli/cue.ts"
+    "e2e": "node apps/web/e2e/run.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/jost": "^5.3.1",
