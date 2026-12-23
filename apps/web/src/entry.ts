@@ -2,7 +2,7 @@ import type { Typed } from '@engine/score/recall.ts';
 import { normalise, splitEntry } from '@engine/score/recall.ts';
 import { h } from './dom.ts';
 
-export interface Entry { el: HTMLElement; typed: Typed[]; field: HTMLInputElement; onadd: ((texts: string[]) => void) | null; clear(): void; flush(): void; start(): void }
+export interface Entry { el: HTMLElement; typed: Typed[]; field: HTMLInputElement; onadd: ((texts: string[]) => void) | null; /** Enter in an empty box. */ onempty: (() => void) | null; clear(): void; flush(): void; start(): void }
 
 /** A box for typing remembered words. Each word becomes a chip when you press Enter, space or comma. */
 export function wordEntry(words: () => readonly string[], hint = 'Type a word'): Entry {
@@ -10,8 +10,8 @@ export function wordEntry(words: () => readonly string[], hint = 'Type a word'):
   const chips = h('div', { class: 'chips', 'aria-live': 'polite' });
   let t0 = performance.now();
   const api: Entry = {
-    el: h('form', { class: 'entry', on: { submit: (e: Event) => { e.preventDefault(); add(); } } }, h('div', { class: 'bar' }, field, h('button', { type: 'submit', class: 'plus', 'aria-label': 'Add word' }, '+')), chips),
-    typed: [], field, onadd: null, clear() { api.typed = []; chips.replaceChildren(); field.value = ''; }, flush: () => add(), start() { t0 = performance.now(); },
+    el: h('form', { class: 'entry', on: { submit: (e: Event) => { e.preventDefault(); if (field.value.trim()) add(); else api.onempty?.(); } } }, h('div', { class: 'bar' }, field, h('button', { type: 'submit', class: 'plus', 'aria-label': 'Add word' }, '+')), chips),
+    typed: [], field, onadd: null, onempty: null, clear() { api.typed = []; chips.replaceChildren(); field.value = ''; }, flush: () => add(), start() { t0 = performance.now(); },
   };
   function add(): void {
     const raw = field.value; field.value = '';

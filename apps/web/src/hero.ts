@@ -13,7 +13,7 @@ type Phase = 'idle' | 'study' | 'sums' | 'recall' | 'again' | 'end';
 
 /** The picture viewer: the first thing you see, and a one-minute taste of the whole experiment. */
 export function hero(openTest: () => void): HTMLElement {
-  const ring = PLACES.slice(), wheel = reel(ring), glass = h('div', { class: 'glass' }), say = h('p', { class: 'say', 'aria-live': 'polite' }), title = h('h1', null, 'Pull the lever.');
+  const ring = PLACES.slice(), wheel = reel(ring), glass = h('div', { class: 'glass' }), say = h('p', { class: 'say', 'aria-live': 'polite' }), title = h('h1', null, 'Pull the lever.'), hint = h('small', { class: 'mouse' }, 'or press ', h('kbd', null, 'Enter'));
   const aperture = h('div', { class: 'aperture' }, glass);
   let phase: Phase = 'idle', at = -1, busy = false, rng = new Rng(freshId()), order: PlaceFamily[] = [], words: string[] = [], back: number[] = [], shown = -1, first = new Set<string>(), later = new Set<string>();
   const handle = lever(() => void pull());
@@ -41,7 +41,7 @@ export function hero(openTest: () => void): HTMLElement {
     const ask = () => {
       if (!left) return void recall();
       const s = list[--left];
-      swap(glass, h('div', { class: 'sum' }, h('b', null, s.text), h('div', { class: 'two' }, ['True', 'False'].map((t, i) => h('button', { type: 'button', class: 'btn', on: { click: (e: Event) => { (e.currentTarget as HTMLElement).classList.add(s.correct === (i === 0) ? 'yes' : 'no'); setTimeout(ask, 230); } } }, t)))));
+      swap(glass, h('div', { class: 'sum' }, h('b', null, s.text), h('div', { class: 'two' }, ['True', 'False'].map((t, i) => h('button', { type: 'button', class: 'btn', 'data-key': i ? '→' : '←', on: { click: (e: Event) => { const b = e.currentTarget as HTMLElement; if (b.parentElement!.querySelector('.yes, .no')) return; b.classList.add(s.correct === (i === 0) ? 'yes' : 'no'); setTimeout(ask, 230); } } }, t)))));
     };
     ask();
   }
@@ -50,7 +50,7 @@ export function hero(openTest: () => void): HTMLElement {
   function recall(): void {
     mode('recall'); say.textContent = 'Which words can you remember?'; box.clear();
     const done = h('button', { type: 'button', class: 'btn wide', on: { click: () => { box.flush(); first = new Set(scoreRecall(box.typed, words).recalled.keys()); mode('again'); shown = -1; void nextBack(); } } }, "That's all I have");
-    box.onadd = null; swap(glass, h('div', { class: 'ask' }, box.el, done)); box.field.focus({ preventScroll: true });
+    box.onadd = box.onempty = null; swap(glass, h('div', { class: 'ask' }, box.el, done)); box.field.focus({ preventScroll: true });
   }
 
   async function nextBack(): Promise<void> {
@@ -60,7 +60,7 @@ export function hero(openTest: () => void): HTMLElement {
     say.textContent = shown ? 'And here?' : 'What was the word here?';
     box.clear(); swap(glass); await stage.show(where, 'demo');
     const next = h('button', { type: 'button', class: 'btn wide', on: { click: () => handle.pull() } }, 'Next');
-    box.onadd = () => collect(); swap(glass, h('div', { class: 'ask low' }, box.el, next)); box.field.focus({ preventScroll: true }); busy = false;
+    box.onadd = () => collect(); box.onempty = () => handle.pull(); swap(glass, h('div', { class: 'ask low' }, box.el, next)); box.field.focus({ preventScroll: true }); busy = false;
   }
   const collect = () => { if (phase !== 'again') return; for (const w of scoreRecall(box.typed, words).recalled.keys()) if (!first.has(w)) later.add(w); };
 
@@ -76,8 +76,14 @@ export function hero(openTest: () => void): HTMLElement {
   }
 
   const root = h('section', { class: 'hero', id: 'top' }, h('div', { class: 'body' },
-    h('div', { class: 'reelwrap' }, wheel.el), h('div', { class: 'face' }, aperture, handle.el), h('div', { class: 'foot' }, title, say)));
+    h('div', { class: 'reelwrap' }, wheel.el), h('div', { class: 'face' }, aperture, handle.el), h('div', { class: 'foot' }, title, say, hint)));
   root.dataset.phase = 'idle';
+  // On a laptop the whole game runs from the keyboard: Enter pulls the lever, arrows answer the sums.
+  addEventListener('keydown', (e: KeyboardEvent) => {
+    const on = document.activeElement, r = root.getBoundingClientRect(); if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || document.body.classList.contains('testing') || r.bottom < innerHeight * 0.5) return;
+    if (e.key === 'Enter' && (!on || on === document.body) && phase !== 'sums' && phase !== 'recall') { e.preventDefault(); handle.pull(); }
+    if (phase === 'sums' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); glass.querySelectorAll<HTMLElement>('.two .btn')[e.key === 'ArrowLeft' ? 0 : 1]?.click(); }
+  });
   stage.moveTo(aperture); stage.set(FIRST);
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !document.body.classList.contains('testing')) { const here = stage.el.parentElement !== aperture; stage.moveTo(aperture); if (here) stage.set(phase === 'study' ? order[at] : phase === 'again' ? order[back[shown]] : phase === 'idle' ? FIRST : null, phase === 'idle' ? 'still' : 'demo'); } }, { threshold: 0.25 }).observe(root);
   return root;

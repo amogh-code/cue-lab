@@ -9,7 +9,7 @@ class Stage {
   #still = h('img', { alt: '', class: 'still' }) as HTMLImageElement;
   #shutter = h('div', { class: 'shutter' });
   #view: PlaceView | null = null;
-  #dead = false; #run = 0; #seen = true; #look = { x: 0, y: 0 }; #aim = { x: 0, y: 0 }; #drag: [number, number] | null = null; #slow = 0; #frames = 0; #t0 = performance.now(); #last = 0;
+  #dead = false; #run = 0; #seen = true; #look = { x: 0, y: 0 }; #aim = { x: 0, y: 0 }; #drag: [number, number] | null = null; #frames = 0; #sum = 0; #drops = 0; #before = 0; #sharp = 1; #settled = false; #t0 = performance.now(); #last = 0;
   #now = '';
 
   constructor() {
@@ -57,18 +57,26 @@ class Stage {
 
   #open(): PlaceView | null {
     if (this.#view || this.#dead) return this.#view;
-    try { this.#view = new PlaceView(this.#canvas); this.#view.sharpness = Math.min(devicePixelRatio || 1, 2); } catch { this.#dead = true; }
+    try { this.#view = new PlaceView(this.#canvas); this.#view.sharpness = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.6 : 2); } catch { this.#dead = true; }
     return this.#view;
   }
   #go(): void { if (!this.#run && this.#seen && !document.hidden && this.#view && this.#now) this.#run = requestAnimationFrame(this.#tick); }
   #draw(now: number): void { const v = this.#view; if (!v) return; v.resize(); this.#look.x += (this.#aim.x - this.#look.x) * 0.07; this.#look.y += (this.#aim.y - this.#look.y) * 0.07; v.render((now - this.#t0) / 1000 + 4, this.#look, calm()); }
+  /** Draws fewer pixels until the picture keeps up with the screen. If that changes nothing (a phone saving power, say), it goes back to sharp. */
+  #pace(dt: number): void {
+    const v = this.#view; if (!v || this.#settled || dt > 250) return;
+    this.#sum += dt; if (++this.#frames < 30) return;
+    const mean = this.#sum / this.#frames; this.#frames = this.#sum = 0;
+    if (mean < 18.5) { this.#drops = 0; return; }
+    if (!this.#drops) { this.#before = mean; this.#sharp = v.sharpness; }
+    else if (this.#drops >= 2 && mean > this.#before * 0.9) { v.sharpness = this.#sharp; this.#settled = true; return; }
+    if (v.sharpness > 0.55) { v.sharpness = Math.max(0.55, v.sharpness * 0.78); this.#drops++; }
+  }
   #tick = (now: number): void => {
     this.#run = 0;
     if (!this.#now || !this.#seen || document.hidden || !this.el.isConnected) return;
     this.#draw(now);
-    // Draw fewer pixels if this machine cannot keep up.
-    const dt = now - this.#last; this.#last = now;
-    if (dt < 400) { this.#frames++; if (dt > 26) this.#slow++; if (this.#frames >= 40) { const v = this.#view!; if (this.#slow > 22 && v.sharpness > 0.5) v.sharpness = Math.max(0.5, v.sharpness * 0.78); this.#frames = this.#slow = 0; } }
+    this.#pace(now - this.#last); this.#last = now;
     if (!calm() || Math.abs(this.#aim.x - this.#look.x) > 0.004) this.#run = requestAnimationFrame(this.#tick); else setTimeout(() => this.#go(), 120);
   };
 }

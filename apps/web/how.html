@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Cue Lab works, and what it can't tell you</title>
+<meta name="description" content="The idea, the test in four pictures, the studies behind it, and a plain list of what has not been proven.">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta name="theme-color" content="#fff4dc">
+<meta property="og:title" content="How Cue Lab works">
+<meta property="og:image" content="https://amogh-code.github.io/cue-lab/card.jpg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="how-page.css">
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="./">Cue Lab</a>
+    <h1>How it works</h1>
+  </header>
+
+  <section class="idea">
+    <div class="tie" aria-hidden="true"><b>kite</b><svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M0 30h20l9-20 18 40 18-40 18 40 18-40 18 40 18-40 18 40 18-40 9 20h20" fill="none" stroke="#148781" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><img src="places/harbour.webp" alt="" width="640" height="400"></div>
+    <div><h2>The idea</h2><p>A memory may keep a bit of the place it was made in. So going back to the place might bring it with you. The same could be true of a tune or a smell.</p></div>
+  </section>
+
+  <section>
+    <h2>The test, in four pictures</h2>
+    <ol class="steps">
+      <li><div class="pic quad"><span><img src="places/reef.webp" alt=""></span><span><img src="places/library.webp" alt=""></span><span><img src="places/mars.webp" alt=""></span><span><img src="places/orchard.webp" alt=""></span></div><p>You see 16 words, a few in each place.</p></li>
+      <li><div class="pic coin"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="#f6c945" stroke="#a87400" stroke-width="5"/><circle cx="60" cy="60" r="36" fill="none" stroke="#a87400" stroke-width="4"/><path d="M60 40v40M50 50l10-10 10 10M50 70l10 10 10-10" fill="none" stroke="#04292b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>A coin picks half of the places.</p></li>
+      <li><div class="pic quad half"><span class="on"><img src="places/reef.webp" alt=""></span><span><img src="places/library.webp" alt=""></span><span><img src="places/mars.webp" alt=""></span><span class="on"><img src="places/orchard.webp" alt=""></span></div><p>Only those come back while you type.</p></li>
+      <li><div class="pic count" aria-hidden="true"><div class="gold"><i></i><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div><p>Count both halves. The gap is your result.</p></li>
+    </ol>
+    <p class="note">Two more rounds show what you remember when no place comes back, and when there were never any places.</p>
+  </section>
+
+  <section class="ledger">
+    <div class="yes"><h2>Checked on real people</h2>
+      <dl>
+        <div><dt>0.15</dt><dd>words a list between our marking and the researchers' own, over 282 typed lists.</dd></div>
+        <div><dt>12.3 <small>of 32</small></dt><dd>words remembered by the made-up mind. Real people remembered 12.5.</dd></div>
+        <div><dt>Same</dt><dd>answer as the authors when our sums re-ran their music study: no clear effect.</dd></div>
+      </dl></div>
+    <div class="no"><h2>Not checked, not proven</h2>
+      <dl>
+        <div><dt id="count">?</dt><dd id="count-say">Whether cues help the people who come here.</dd></div>
+        <div><dt>?</dt><dd>How tightly the made-up mind's words stick to their places. You set that. No study has pinned it down.</dd></div>
+        <div><dt>?</dt><dd>Smells from your own kitchen. The page has to trust you to sniff.</dd></div>
+      </dl></div>
+  </section>
+
+  <section class="cannot">
+    <h2>What it can't tell you</h2>
+    <ul><li>How good your memory is.</li><li>What a real room would do. This is a picture of one.</li><li>What works for everybody. People choose to come here.</li></ul>
+    <p class="note">It is a hobby project for adults. No ethics board has looked at it.</p>
+  </section>
+
+  <section class="sources">
+    <h2>Where the facts come from</h2>
+    <ul>
+      <li><b>Divers did better where they had learned.</b> <a href="https://doi.org/10.1111/j.2044-8295.1975.tb01468.x">Godden and Baddeley, 1975</a></li>
+      <li><b>New divers did not.</b> <a href="https://doi.org/10.1098/rsos.200724">Murre, 2021</a></li>
+      <li><b>93 older results, put together.</b> <a href="https://doi.org/10.3758/BF03196157">Smith and Vela, 2001</a></li>
+      <li><b>Film scenes helped a lot.</b> <a href="https://doi.org/10.3758/BRM.42.1.292">Smith and Manzano, 2010</a></li>
+      <li><b>Colours and virtual rooms mostly did nothing.</b> <a href="https://doi.org/10.1371/journal.pone.0214540">Wälti and others, 2019</a></li>
+      <li><b>Roses helped, but only with sleep.</b> <a href="https://doi.org/10.1038/s41598-020-57613-7">Neumann and others, 2020</a></li>
+      <li><b>Music, with the open data we test on.</b> <a href="https://doi.org/10.3389/fpsyg.2023.1199039">Vaknin and others, 2023</a></li>
+      <li><b>33 studies together: a small help.</b> <a href="https://pubmed.ncbi.nlm.nih.gov/41525397/">Symeonidou and others, 2026</a></li>
+      <li><b>The idea behind the made-up mind.</b> <a href="https://doi.org/10.1006/jmps.2001.1388">Howard and Kahana, 2002</a></li>
+    </ul>
+    <p class="note"><a href="https://github.com/amogh-code/cue-lab/blob/main/docs/METHOD.md">The full plan, written before anyone took part</a><a href="https://github.com/amogh-code/cue-lab">All the code and data</a></p>
+  </section>
+
+  <section class="private">
+    <h2>Your privacy</h2>
+    <p>Everything stays in this browser. If you press "Add mine to the experiment", what you typed, your scores and a random number become public on GitHub, on a page that shows your GitHub name. There are no cookies, trackers or servers.</p>
+    <p>For smells, use only food or soap. Skip that one if you have asthma, an allergy, or migraines set off by scent.</p>
+    <button type="button" class="btn" id="erase" disabled>No visits kept here</button>
+  </section>
+
+  <section class="last"><a class="btn main" href="play.html">Pull the lever</a></section>
+</main>
+<script src="how.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

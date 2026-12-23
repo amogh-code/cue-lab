@@ -17,7 +17,11 @@ export function showResult(view: HTMLElement, rec: SessionRecord, practice: bool
   const all = plan.groups.map((_, g) => g), back = all.filter((g) => plan.cued.includes(g)), dark = all.filter((g) => !plan.cued.includes(g));
   const mine = load().done.map((d) => evaluate(d)).filter((x) => !x.usable), pairs = mine.flatMap((x) => x.pairs);
   const row = (name: string, c: { got: number; of: number }, tone: string) => c.of > 0 && h('div', { class: 'row' }, h('span', null, name), pips(c.got, c.of, tone), h('b', null, c.got));
-  const send = h('button', { type: 'button', class: 'btn main', on: { click: async () => { const code = await toCode(rec), body = `Thanks for adding your result. Press the green button below to send it.\n\nWhat you typed will be public, for anyone to use (CC0). Your GitHub username shows on this page, but not in the data.\n\n${code}\n`; open(`${REPO}/issues/new?title=${encodeURIComponent(`Cue Lab result (${rec.key.modality})`)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener'); } } }, 'Add mine to the experiment');
+  const send = h('a', { class: 'btn main', target: '_blank', rel: 'noopener', 'aria-disabled': 'true' }, 'Add mine to the experiment');
+  void toCode(rec).then((code) => {
+    const body = `Thanks for adding your result. Press the green button below to send it.\n\nWhat you typed will be public, for anyone to use (CC0). Your GitHub username shows on this page, but not in the data.\n\n${code}\n`;
+    send.setAttribute('href', `${REPO}/issues/new?title=${encodeURIComponent(`Cue Lab result (${rec.key.modality})`)}&body=${encodeURIComponent(body)}`); send.removeAttribute('aria-disabled');
+  });
   swap(view, h('div', { class: 'result' },
     h('h2', null, gap > 0 ? `${gap} more ${gap === 1 ? 'word' : 'words'} where the ${one} came back.` : gap < 0 ? `${-gap} more ${gap === -1 ? 'word' : 'words'} where the ${one} stayed away.` : 'A dead heat.'),
     h('div', { class: 'sides' }, h('div', null, h('h3', null, 'Came back'), h('div', { class: 'cards' }, back.map((g, i) => card(g, true, i)))), h('div', null, h('h3', null, 'Stayed away'), h('div', { class: 'cards' }, dark.map((g, i) => card(g, false, i + back.length))))),
@@ -26,6 +30,6 @@ export function showResult(view: HTMLElement, rec: SessionRecord, practice: bool
     mine.length > 1 && h('p', { class: 'small' }, `Your ${mine.length} visits together: ${pairs.reduce((s, p) => s + p.cued, 0)} came back with help, ${pairs.reduce((s, p) => s + p.uncued, 0)} without. A fair bet on cues would have turned 1 coin into ${bet(pairs).toFixed(1)}.`),
     e.usable && h('p', { class: 'small' }, `This visit would not count, because ${e.usable}.`), practice && h('p', { class: 'small' }, 'This was a speeded-up check, so it was not saved.'),
     h('div', { class: 'two' }, !practice && !e.usable && send, h('button', { type: 'button', class: 'btn', on: { click: again } }, 'Test again'), h('button', { type: 'button', class: 'btn', on: { click: leave } }, 'Done')),
-    h('p', { class: 'small' }, 'Adding it opens GitHub, where what you typed becomes public for anyone to use. The coin was sealed as ', h('code', null, e.plan.seal.slice(0, 12)), ` and its seed was `, h('code', null, rec.key.seed), '.')));
+    h('p', { class: 'small' }, 'Adding it opens GitHub and needs an account there. What you typed becomes public for anyone to use. The coin was sealed as ', h('code', null, e.plan.seal.slice(0, 12)), ` and its seed was `, h('code', null, rec.key.seed), '.')));
   view.scrollTop = 0; view.querySelector<HTMLElement>('.btn')?.focus({ preventScroll: true });
 }

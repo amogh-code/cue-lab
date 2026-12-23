@@ -1,15 +1,22 @@
-import { PLACES, TUNES, type PlaceFamily } from '@engine/design/protocol.ts';
+import { PLACES, TUNES, type PlaceFamily, type TuneFamily } from '@engine/design/protocol.ts';
 import { h, swap } from './dom.ts';
 import { PLACE_NAMES, TUNE_NAMES } from './names.ts';
-import { clunk, hush, playTune } from './sound.ts';
+import { clunk, hush, onSound, playTune, setSound } from './sound.ts';
 import { stage } from './stage.ts';
 
 /** Every place to walk into and every kind of tune to play. All of them are made by code as you watch. */
 export function gallery(): HTMLElement {
-  let on = ''; const discs = h('div', { class: 'discs' }, TUNES.map((t, i) => h('button', { type: 'button', class: 'tune', 'aria-pressed': 'false', on: { click: (e: Event) => { const b = e.currentTarget as HTMLElement, stop = on === t; quiet(); if (stop) return; on = t; b.setAttribute('aria-pressed', 'true'); void playTune(t, `${t}-${Math.floor(Math.random() * 1e6)}`); } } }, h('span', { class: 'disc', style: `--h:${(i * 67 + 20) % 360}` }), TUNE_NAMES[t])));
-  const quiet = () => { on = ''; hush(); discs.querySelectorAll('[aria-pressed=true]').forEach((b) => b.setAttribute('aria-pressed', 'false')); };
+  let on = ''; const note = h('p', { class: 'small', 'aria-live': 'polite' }, 'No photos and no recordings. Code draws every place and plays every note, new each time.');
+  const spin = (t: TuneFamily, b: HTMLElement) => {
+    const stop = on === t; quiet(); if (stop) return;
+    on = t; b.setAttribute('aria-pressed', 'true'); b.classList.add('wait'); setSound(true);
+    playTune(t, `${t}-${Math.floor(Math.random() * 1e6)}`).then(() => b.classList.remove('wait'), () => { quiet(); note.textContent = 'That record would not play. Press it to try again.'; });
+  };
+  const discs = h('div', { class: 'discs' }, TUNES.map((t, i) => h('button', { type: 'button', class: 'tune', 'aria-pressed': 'false', on: { click: (e: Event) => spin(t, e.currentTarget as HTMLElement) } }, h('span', { class: 'disc', style: `--h:${(i * 67 + 20) % 360}` }), TUNE_NAMES[t])));
+  const quiet = () => { on = ''; hush(); discs.querySelectorAll('.tune').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('wait'); }); };
+  onSound((yes) => { if (!yes && on) quiet(); });
   addEventListener('lab-closed', quiet); document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
-  return h('section', { class: 'gallery', id: 'places' }, h('h2', null, 'Step inside one.'), h('div', { class: 'shots' }, PLACES.map((p) => h('button', { type: 'button', class: 'shot', on: { click: () => { quiet(); walk(p); } } }, h('img', { src: `places/${p}.webp`, alt: '', loading: 'lazy', width: 640, height: 400 }), h('b', null, PLACE_NAMES[p])))), h('h2', null, 'Or drop a needle.'), discs, h('p', { class: 'small' }, 'No photos and no recordings. Code draws every place and plays every note, new each time.'));
+  return h('section', { class: 'gallery', id: 'places' }, h('h2', null, 'Step inside one.'), h('div', { class: 'shots' }, PLACES.map((p) => h('button', { type: 'button', class: 'shot', on: { click: () => { quiet(); walk(p); } } }, h('img', { src: `places/${p}.webp`, alt: '', loading: 'lazy', width: 640, height: 400 }), h('b', null, PLACE_NAMES[p])))), h('h2', null, 'Or drop a needle.'), discs, note);
 }
 
 function walk(first: PlaceFamily): void {

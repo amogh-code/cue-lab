@@ -1,12 +1,17 @@
 {
   "title": "Cue Lab",
   "words": "Memory cues",
+  "play": "play.html",
   "what": [
-    "Can a place, a tune or a smell bring a memory back? Pull the lever on a toy picture viewer and find out on your own mind.",
+    "A cue is anything that brings a memory back: a place, a tune, a smell. Pull the lever on a toy picture viewer and find out if cues work on you.",
     "It is a real experiment, open to any adult. Words appear inside little 3D worlds, a coin decides which worlds come back, and you see what came back with them.",
     "Published studies disagree about the answer, so the page never promises that cues work."
   ],
   "pictures": [
+    {
+      "src": "shots/start.jpg",
+      "say": "The whole idea, in one reel"
+    },
     {
       "src": "shots/viewer.jpg",
       "say": "Pull the lever"
@@ -29,10 +34,10 @@
     }
   ],
   "use": [
-    "Pull the lever and remember each word. It takes a minute.",
+    "Press Start and pull the lever. Remember each word. It takes a minute.",
     "Take the real test with a place, a tune or a smell. It takes seven minutes.",
     "Pull on the mind in the middle of the page and watch its words light up.",
-    "Drag the missing bar in six famous experiments, then see the truth."
+    "Drag the missing bar in five famous experiments, then see the truth."
   ],
   "built": [
     "Every place is drawn and every tune is played by code as you watch, with no photos, recordings or language models.",
@@ -64,7 +69,7 @@
   ],
   "research": [
     {
-      "text": "Divers recalled more words in the place where they learned them. This is the famous result the page lets you guess.",
+      "text": "Divers recalled more words in the place where they learned them. It is the first thing the start page lets you guess.",
       "source": "Godden and Baddeley, Context-dependent memory in two natural environments, 1975",
       "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01468.x"
     },
@@ -105,9 +110,9 @@
     }
   ],
   "limits": [
-    "Nobody has taken part yet, so it has no results of its own.",
+    "Nobody has been counted yet, so it has no results of its own.",
     "One visit is a noisy hint about you, not a measurement.",
-    "It was tested in a desktop browser set to phone sizes, not on real phones.",
+    "It was tested in a desktop browser set to phone sizes, not on real phones. The 3D places have not been timed on a real graphics card.",
     "A picture on a screen is a weak kind of place, and smells depend on your kitchen.",
     "No ethics board has reviewed it. It is a hobby project for adults."
   ]

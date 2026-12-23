@@ -37,7 +37,7 @@ export function reel(places: readonly PlaceFamily[]): { el: HTMLElement; turn(st
     g.append(h('svg:rect', { x: 490, y: 212, width: 20, height: 42, rx: 6, class: 'notch', transform: `rotate(${deg} 500 500)` }));
   });
   g.append(h('svg:circle', { cx: 500, cy: 500, r: 38, class: 'hub' }));
-  const el = h('svg:svg', { viewBox: '0 0 1000 1000', class: 'reel', 'aria-hidden': 'true' }, g), s = new Spring(0, (x) => { g.style.transform = `rotate(${x}deg)`; }, 120, 11);
+  const el = h('svg:svg', { viewBox: '0 0 1000 1000', class: 'reel', 'aria-hidden': 'true' }, g), s = new Spring(0, (x) => { el.style.transform = `rotate(${x}deg)`; }, 120, 11);
   const api = { el, at: 0, turn(steps: number) { api.at += steps; s.to((-api.at * 360) / n); } };
   return api;
 }

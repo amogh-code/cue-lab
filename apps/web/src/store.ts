@@ -15,5 +15,4 @@ export function save(rec: SessionRecord): Saved {
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private window */ }
   return s;
 }
-export function forget(): void { try { localStorage.removeItem(KEY); } catch { /* nothing kept */ } }
 export const nthOf = (s: Saved, m: Modality): number => s.done.filter((r) => r.key.modality === m).length;
