@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Amogh Sai Krishnan">
+<meta property="og:site_name" content="Cue Lab">
+<meta property="og:image" content="https://amogh-code.github.io/cue-lab/card.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="product-page.css">
+<title>What Cue Lab does</title>
+<meta name="description" content="Studies disagree about whether going back to a place helps you remember. Cue Lab lets you find out for yourself in seven minutes.">
+<meta name="theme-color" content="#2fb3ad">
+<meta property="og:title" content="Does going back help you remember?">
+<meta property="og:description" content="Ask science, get two answers. So test it on yourself.">
+<meta property="og:url" content="https://amogh-code.github.io/cue-lab/product.html">
+</head>
+<body>
+<nav class="tabs" aria-label="Pages">
+  <a class="tab-name" href="./">Cue Lab</a>
+  <ul><li><a href="./"><i><img src="places/harbour.webp" alt="" width="64" height="40"></i>Home</a></li><li><a href="product.html" aria-current="page"><i><img src="places/library.webp" alt="" width="64" height="40"></i>Product</a></li><li><a href="about.html"><i><img src="places/orchard.webp" alt="" width="64" height="40"></i>About</a></li><li><a href="made.html"><i><img src="places/cavern.webp" alt="" width="64" height="40"></i>How it&rsquo;s made</a></li></ul>
+  <a class="btn main tab-go" href="play.html" data-go>Start</a>
+</nav>
+<main>
+  <section class="weigh">
+    <div class="weigh-top">
+      <h1>Does going back help you remember?</h1>
+      <div class="verdict" aria-live="polite"><p>Six studies tried it. Drop them on the scale.</p></div>
+    </div>
+    <div class="scale">
+      <div class="beam"><span class="side yes">It helps</span><span class="side no">It doesn’t</span><i class="plank"></i></div>
+      <i class="post"></i>
+    </div>
+    <div class="tray" role="group" aria-label="Studies"></div>
+  </section>
+
+  <section class="pulls">
+    <h2>So test it on yourself.</h2>
+    <div class="player"></div>
+    <div class="step" aria-live="polite"></div>
+  </section>
+
+  <section class="box">
+    <h2>All this is in the box.</h2>
+    <div class="sleeves many">
+      <a class="sleeve" href="play.html" data-go><span class="disc" data-reel="train library reef mars pines ghats city"></span><span class="paper"><picture><source media="(max-width: 760px)" srcset="shots/game-p.webp"><img src="shots/game.webp" alt="" loading="lazy"></picture><b>A one-minute game</b></span></a>
+      <a class="sleeve" href="play.html#test" data-go><span class="disc" data-reel="orchard city fungi harbour orbit rooftops dunes"></span><span class="paper"><picture><source media="(max-width: 760px)" srcset="shots/choose-p.webp"><img style="object-position:50% 78%" src="shots/choose.webp" alt="" loading="lazy"></picture><b>The real test</b></span></a>
+      <a class="sleeve" href="play.html#mind" data-go><span class="disc" data-reel="cavern terraces aurora reef train library mars"></span><span class="paper"><picture><source media="(max-width: 760px)" srcset="shots/mind-p.webp"><img src="shots/mind.webp" alt="" loading="lazy"></picture><b>A mind to pull on</b></span></a>
+      <a class="sleeve" href="play.html#studies" data-go><span class="disc" data-reel="reef pines city dunes ghats orbit fungi"></span><span class="paper"><picture><source media="(max-width: 760px)" srcset="shots/studies-p.webp"><img src="shots/studies.webp" alt="" loading="lazy"></picture><b>Studies to guess</b></span></a>
+      <a class="sleeve" href="play.html#places" data-go><span class="disc" data-reel="harbour mars orchard library aurora rooftops train"></span><span class="paper"><picture><source media="(max-width: 760px)" srcset="shots/places-p.webp"><img src="shots/places.webp" alt="" loading="lazy"></picture><b>16 places to visit</b></span></a>
+      <a class="sleeve" href="play.html#tunes" data-go><span class="disc" data-reel="dunes cavern harbour city pines terraces reef"></span><span class="paper"><picture><source media="(max-width: 760px)" srcset="shots/tunes-p.webp"><img src="shots/tunes.webp" alt="" loading="lazy"></picture><b>16 kinds of tune</b></span></a>
+    </div>
+  </section>
+
+  <section class="gain">
+    <div class="gain-say">
+      <h2>You leave with a score, and its luck.</h2>
+      <ul>
+        <li><i class="lit"></i>Words whose place came back</li>
+        <li><i></i>Words whose place stayed away</li>
+        <li><i class="coin-dot"></i>How often luck alone does that</li>
+      </ul>
+      <a class="btn main" href="play.html#test" data-go>Take the real test</a>
+    </div>
+    <figure class="print"><picture><source media="(max-width: 760px)" srcset="shots/see-p.webp"><img src="shots/see.webp" alt="A result: words shown under the places that came back and the places that stayed away" loading="lazy"></picture><figcaption>A real result screen, played by a script and not by a person.</figcaption></figure>
+  </section>
+</main>
+<a class="btn main low-go" href="play.html" data-go>Start</a>
+<div class="shutter" aria-hidden="true"></div>
+<script src="product.js" defer></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>
