@@ -1,0 +1,12 @@
+/* Paper sleeves, each with a cardboard reel inside. Point at one and the reel comes up. */
+.sleeves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(54px, 9vw, 110px) clamp(18px, 3.4vw, 46px); width: min(1080px, 100%); padding-top: clamp(40px, 7vw, 90px); }
+.sleeve { position: relative; display: block; text-decoration: none; color: var(--ink); isolation: isolate; -webkit-tap-highlight-color: transparent; }
+.sleeve .disc { position: absolute; left: 7%; right: 7%; bottom: 22%; aspect-ratio: 1; z-index: -1; transition: translate .55s cubic-bezier(.3,1.9,.5,1), rotate .8s cubic-bezier(.3,1.5,.5,1); filter: drop-shadow(0 5px 7px #02393a55); } .sleeve .disc .reel { display: block; width: 100%; height: 100%; }
+.sleeve .paper { position: relative; display: block; background: var(--slip, #f4dfae); padding: clamp(8px, 1vw, 13px); border-radius: 10px 10px 20px 20px; box-shadow: 0 2px 0 #fff9 inset, 0 8px 0 var(--slip-lo, #cdb27a), 0 18px 26px #02393a3d; transition: translate .25s; }
+.sleeve .paper::before { content: ''; position: absolute; left: 50%; top: -1px; width: 26%; height: 18px; translate: -50% 0; background: var(--card); border-radius: 0 0 99px 99px; box-shadow: inset 0 -2px 0 var(--slip-lo, #cdb27a); z-index: 1; }
+.sleeve img, .sleeve .paper svg { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: 50% 0; border-radius: 6px 6px 12px 12px; background: var(--hole); }
+.sleeve b { display: block; text-align: center; font-family: var(--title); font-weight: 800; letter-spacing: -.03em; font-size: clamp(1rem, 1.55vw, 1.35rem); line-height: 1.1; padding: .75em .2em .55em; }
+.sleeve:nth-child(3n+1) { --slip: #ffd86a; --slip-lo: #c99a1c; } .sleeve:nth-child(3n+2) { --slip: #8fdcd4; --slip-lo: #3f9d95; } .sleeve:nth-child(3n) { --slip: #f7a99b; --slip-lo: #c76656; }
+.sleeve:active .paper { translate: 0 6px; }
+@media (hover: hover) and (pointer: fine) { .sleeve:hover .disc { translate: 0 -11%; rotate: 51deg; } } .sleeve:focus-visible .disc { translate: 0 -11%; rotate: 51deg; }
+@media (max-width: 760px) and (orientation: portrait) { .sleeves { grid-template-columns: 1fr; gap: 74px; width: min(430px, 88%); padding-top: 62px; } .sleeve .disc { bottom: auto; top: -58px; left: 11%; right: 11%; } .sleeve b { font-size: 1.25rem; } }

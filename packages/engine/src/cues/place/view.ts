@@ -37,9 +37,12 @@ export class PlaceView {
   #empty: WebGLVertexArrayObject;
   #ready = new Map<string, Loaded>();
   #now: Loaded | null = null;
+  #cut: [number, number] | null = null;
   #mirror: { fbo: WebGLFramebuffer; tex: WebGLTexture; depth: WebGLRenderbuffer; w: number; h: number } | null = null;
   /** Pixels drawn per CSS pixel. Lowered by the caller when frames run late. */
   sharpness = 1;
+  /** Leaves out the last steps of the drawing: 0 nothing, 1 no air or water, 2 no sun either, 3 no paint either. */
+  bare: 0 | 1 | 2 | 3 = 0;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -68,6 +71,17 @@ export class PlaceView {
     this.prepare(family, seed);
     this.#now = this.#ready.get(`${family} ${seed}`)!;
   }
+
+  /** Draws the place twice, split by an upright line at `share` of the width, with different steps left out on each side. */
+  wipe(t: number, look: { x: number; y: number }, calm: boolean, left: PlaceView['bare'], right: PlaceView['bare'], share: number): void {
+    const w = this.canvas.width, x = Math.round(w * Math.max(0, Math.min(1, share))), before = this.bare;
+    if (x < w) { this.bare = right; this.#cut = [x, w - x]; this.render(t, look, calm); }
+    if (x > 0) { this.bare = left; this.#cut = [0, x]; this.render(t, look, calm); }
+    this.#cut = null; this.bare = before; this.#gl.disable(this.#gl.SCISSOR_TEST);
+  }
+
+  /** How many triangles the current place is made of. */
+  get triangles(): number { const it = this.#now; return it ? (it.main.vertices + it.movers.reduce((n, m) => n + m.mesh.vertices, 0)) / 3 : 0; }
 
   /** Frees everything except the places named. */
   keepOnly(keys: readonly string[]): void {
@@ -101,9 +115,10 @@ export class PlaceView {
     // A tall phone screen gets a wider lens, so the subject still fits across.
     const fov = ((camera.fov ?? 50) * Math.PI) / 180, fovY = aspect >= 1.2 ? fov : 2 * Math.atan(Math.tan(fov / 2) * Math.min(1.75, 1.2 / aspect));
     const proj = perspective(fovY, aspect, 0.1, 900), view = lookAt(eye, at), vp = mul(proj, view);
+    gl.disable(gl.SCISSOR_TEST);
     const right: Vec3 = [view[0], view[4], view[8]], up: Vec3 = [view[1], view[5], view[9]];
 
-    if (scene.water) {
+    if (scene.water && !this.bare) {
       const m = this.#mirrorTarget(Math.max(2, w >> 1), Math.max(2, h >> 1)), y = scene.water.y;
       const flipped = mul(vp, new Float32Array([1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 2 * y, 0, 1]));
       const eye2: Vec3 = [eye[0], 2 * y - eye[1], eye[2]];
@@ -114,8 +129,11 @@ export class PlaceView {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
     gl.viewport(0, 0, w, h);
+    if (this.#cut) { gl.enable(gl.SCISSOR_TEST); gl.scissor(this.#cut[0], 0, this.#cut[1], h); }
+    gl.clearColor(1, 0.957, 0.863, 1);
     gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
     this.#world(it, vp, eye, t, -1e6, false, calm);
+    if (this.bare) { gl.bindVertexArray(null); return; }
 
     gl.enable(gl.BLEND);
     if (scene.water) {
@@ -170,6 +188,7 @@ export class PlaceView {
     gl.uniformMatrix4fv(p.at('uShadowVP'), false, it.shadowVP);
     gl.uniform1f(p.at('uWind'), calm ? 0 : 1);
     gl.uniform1f(p.at('uClip'), clip);
+    gl.uniform1f(p.at('uBare'), this.bare);
     gl.uniform1f(p.at('uLinear'), mirrored ? 1 : 0);
     gl.uniform1f(p.at('uCaustic'), scene.sky.mode === 'water' ? 1.1 : 0);
     gl.uniform3fv(p.at('uAmbUp'), lin(scene.ambient.up, scene.ambient.power));
@@ -184,6 +203,7 @@ export class PlaceView {
       gl.bindVertexArray(m.mesh.vao);
       gl.drawArrays(gl.TRIANGLES, 0, m.mesh.vertices);
     }
+    if (this.bare) return;
     const s = this.#p.sky;
     this.#shared(s, scene, eye, t);
     gl.uniform1f(s.at('uLinear'), mirrored ? 1 : 0);

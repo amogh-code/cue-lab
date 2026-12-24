@@ -16,7 +16,7 @@ export function gallery(): HTMLElement {
   const quiet = () => { on = ''; hush(); discs.querySelectorAll('.tune').forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.classList.remove('wait'); }); };
   onSound((yes) => { if (!yes && on) quiet(); });
   addEventListener('lab-closed', quiet); document.addEventListener('visibilitychange', () => { if (document.hidden) quiet(); });
-  return h('section', { class: 'gallery', id: 'places' }, h('h2', null, 'Step inside one.'), h('div', { class: 'shots' }, PLACES.map((p) => h('button', { type: 'button', class: 'shot', on: { click: () => { quiet(); walk(p); } } }, h('img', { src: `places/${p}.webp`, alt: '', loading: 'lazy', width: 640, height: 400 }), h('b', null, PLACE_NAMES[p])))), h('h2', null, 'Or drop a needle.'), discs, note);
+  return h('section', { class: 'gallery', id: 'places' }, h('h2', null, 'Step inside one.'), h('div', { class: 'shots' }, PLACES.map((p) => h('button', { type: 'button', class: 'shot', on: { click: () => { quiet(); walk(p); } } }, h('img', { src: `places/${p}.webp`, alt: '', loading: 'lazy', width: 640, height: 400 }), h('b', null, PLACE_NAMES[p])))), h('h2', { id: 'tunes' }, 'Or drop a needle.'), discs, note);
 }
 
 function walk(first: PlaceFamily): void {

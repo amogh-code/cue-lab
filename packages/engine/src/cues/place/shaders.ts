@@ -51,13 +51,14 @@ void main(){
 
 export const MESH_FS = HEAD + COMMON + `
 in vec3 vPos; in vec3 vNor; in vec4 vCol; in float vGloss; in vec4 vSh;
-uniform vec3 uAmbUp; uniform vec3 uAmbDown; uniform float uHasShadow; uniform highp sampler2DShadow uShadow; uniform float uClip; uniform float uCaustic; uniform float uLinear;
+uniform vec3 uAmbUp; uniform vec3 uAmbDown; uniform float uHasShadow; uniform highp sampler2DShadow uShadow; uniform float uClip; uniform float uCaustic; uniform float uLinear; uniform float uBare;
 out vec4 o;
 float lit(){ if(uHasShadow<.5) return 1.; vec3 q=vSh.xyz/vSh.w*.5+.5; if(any(lessThan(q,vec3(0.)))||any(greaterThan(q,vec3(1.)))) return 1.;
   float t=1./2048.; float s=0.; for(int i=0;i<4;i++){ vec2 k=vec2(float(i&1)*2.-1.,float(i>>1)*2.-1.); s+=texture(uShadow,vec3(q.xy+k*t,q.z-.0016)); } return s*.25; }
 void main(){
   if(vPos.y<uClip) discard;
   vec3 n=normalize(vNor); vec3 v=normalize(uEye-vPos);
+  if(uBare>1.5){ vec3 b=uBare>2.5?vec3(.5):vCol.rgb; o=vec4(pow(b*(.42+.5*max(dot(n,normalize(vec3(.45,.8,.4))),0.)+.16*max(n.z,0.)),vec3(.4545)),1.); return; }
   float nl=max(dot(n,uSunDir),0.); float sh=nl>0.?lit():0.;
   vec3 amb=mix(uAmbDown,uAmbUp,n.y*.5+.5);
   vec3 c=vCol.rgb*(amb+uSunCol*nl*sh);
@@ -65,7 +66,7 @@ void main(){
   vec3 hv=normalize(v+uSunDir); c+=uSunCol*pow(max(dot(n,hv),0.),mix(12.,90.,vGloss))*vGloss*sh*1.2;
   c+=vGloss*.22*pow(1.-max(dot(n,v),0.),4.)*amb;
   c=mix(c,vCol.rgb*1.7,vCol.a);
-  c=fogged(c,vPos);
+  if(uBare<.5) c=fogged(c,vPos);
   o=vec4(uLinear>.5?c/(1.+c):tone(c)+grain(),1.);
 }`;
 

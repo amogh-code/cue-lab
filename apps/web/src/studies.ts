@@ -28,7 +28,7 @@ export function studies(): HTMLElement {
       swap(told, h('p', { class: 'big' }, off < 0.05 ? 'Spot on.' : off < 0.14 ? 'Close.' : guess > s.bv ? 'Less than you thought.' : 'More than you thought.'), h('p', null, s.then), s.dots && crowdDots(),
         h('div', { class: 'two' }, h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.who), i < STUDIES.length - 1 ? h('button', { type: 'button', class: 'btn main', on: { click: () => show(i + 1) } }, 'Next') : h('button', { type: 'button', class: 'btn', on: { click: () => show(0) } }, 'Start over')));
     };
-    const go = h('button', { type: 'button', class: 'btn main', disabled: true, on: { click: reveal } }, "That's my guess"), pipe = colB.querySelector('.pipe')!;
+    const go = h('button', { type: 'button', class: 'btn main', disabled: true, on: { click: reveal } }, 'That’s my guess'), pipe = colB.querySelector('.pipe')!;
     let drag = false; const move = (e: PointerEvent) => { const r = pipe.getBoundingClientRect(); set((1 - (e.clientY - r.top) / r.height) * s.max); };
     colB.addEventListener('pointerdown', (e) => { if (open) return; drag = true; colB.setPointerCapture(e.pointerId); move(e); }); colB.addEventListener('pointermove', (e) => { if (drag && !open) move(e); }); for (const n of ['pointerup', 'pointercancel']) colB.addEventListener(n, () => { drag = false; });
     colB.addEventListener('keydown', (e) => { if (open) return; const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); set(guess + d * s.max * 0.03); } if (e.key === 'Enter') reveal(); });

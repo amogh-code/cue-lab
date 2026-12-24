@@ -1,33 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <script>if (location.search || location.hash) location.replace('play.html' + location.search + location.hash)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--head start-page-->
 <title>Cue Lab: can a place bring a memory back?</title>
 <meta name="description" content="A cue is anything that brings a memory back: a place, a tune, a smell. Play for a minute, then find out if cues work on you.">
-<meta name="author" content="Amogh Sai Krishnan">
 <meta name="theme-color" content="#2fb3ad">
 <meta property="og:title" content="Cue Lab">
 <meta property="og:description" content="A cue is anything that brings a memory back. Find out if cues work on you.">
 <meta property="og:url" content="https://amogh-code.github.io/cue-lab/">
-<meta property="og:image" content="https://amogh-code.github.io/cue-lab/card.jpg">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="start-page.css">
 </head>
 <body>
 <header class="cover">
+<!--nav-->
   <div class="top">
     <p class="name">Cue Lab</p>
     <h1>A cue is anything that brings a memory back.</h1>
     <p class="line">A place, a tune, a smell.<span> Find out if they work on you.</span></p>
   </div>
   <div class="card" aria-hidden="true"></div>
-  <ol class="reel" aria-label="What you do">
+  <ol class="arc" aria-label="What you do">
     <li class="on" style="--i:0"><a class="win see" href="play.html" data-go tabindex="-1" aria-hidden="true">
       <span class="shot a"><img src="places/harbour.webp" alt=""><b>kite</b></span><span class="shot b"><img src="places/library.webp" alt=""><b>candle</b></span><span class="shot c"><img src="places/reef.webp" alt=""><b>melon</b></span><i class="shut"></i></a>
       <p>See words in little places.</p></li>
@@ -39,15 +31,16 @@
       <p>A place comes back. Does its word?</p></li>
   </ol>
   <div class="stops" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <div class="deal">
-    <p class="take"><b>Our take</b> People talk about cues like magic. The studies disagree with each other. So test one on yourself.</p>
-    <p class="gain"><b>You leave with</b> your own score, and how much of it was plain luck.</p>
-  </div>
   <div class="go">
     <a class="btn main start" href="play.html" data-go>Start</a>
     <small class="mouse">or press <kbd>Enter</kbd></small>
     <a class="skip" href="play.html#test" data-go><span class="again">Welcome back. </span>Skip to the real test</a>
   </div>
+  <ul class="facts">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.500"/><path d="M12 13V8.500M9.500 2h5"/></svg>1 minute</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="13" height="10" rx="2"/><path d="M1 19h13"/><rect x="17.500" y="8" width="5.500" height="11" rx="1.600"/></svg>Laptop or phone</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 7.700-1.500"/></svg>No sign-up</li>
+  </ul>
 </header>
 <main>
   <section class="sea">
@@ -59,20 +52,15 @@
     </div>
     <div class="told" aria-live="polite"></div>
   </section>
-  <section class="know">
-    <h2>Good to know</h2>
-    <div class="facts">
-      <div><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="31" fill="#f6c945" stroke="#04292b" stroke-width="4"/><circle cx="40" cy="40" r="21" fill="none" stroke="#a87400" stroke-width="3"/><path d="M40 27v26M33 34l7-7 7 7M33 46l7 7 7-7" fill="none" stroke="#04292b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>It is fair</h3><p>A coin picks which places come back. Nobody can steer it.</p></div>
-      <div><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 62a28 28 0 1 1 56 0z" fill="#fff" stroke="#04292b" stroke-width="4" stroke-linejoin="round"/><path d="M40 60L55 38" stroke="#c9283e" stroke-width="5" stroke-linecap="round"/><path d="M21 54l5 2M28 42l4 4M40 36v6" stroke="#04292b" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="61" r="5" fill="#04292b"/></svg><h3>It is a hint</h3><p>One visit can't measure your memory, and nothing here is proven.</p></div>
-      <div><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="34" width="48" height="34" rx="9" fill="#23aba6" stroke="#04292b" stroke-width="4"/><path d="M26 34v-9a14 14 0 0 1 28 0v9" fill="none" stroke="#04292b" stroke-width="5"/><circle cx="40" cy="51" r="5" fill="#04292b"/></svg><h3>It is yours</h3><p>Nothing leaves this browser unless you send it.</p></div>
+  <section class="more">
+    <h2>Look inside.</h2>
+    <div class="sleeves">
+      <a class="sleeve" href="product.html"><span class="disc" data-reel="train library reef mars pines ghats city"></span><span class="paper"><img src="shots/game.webp" alt="" width="640" height="400" loading="lazy"><b>What you get</b></span></a>
+      <a class="sleeve" href="about.html"><span class="disc" data-reel="orchard aurora dunes fungi harbour orbit rooftops"></span><span class="paper coins"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M0 0h80v100H0z" fill="#ffd13b"/><path d="M80 0h80v100H80z" fill="#0b5a59"/><circle cx="80" cy="50" r="34" fill="#f6c945" stroke="#04292b" stroke-width="5"/><circle cx="80" cy="50" r="23" fill="none" stroke="#a87400" stroke-width="4"/><path d="M80 36v28M73 43l7-7 7 7M73 57l7 7 7-7" fill="none" stroke="#04292b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Why trust a coin</b></span></a>
+      <a class="sleeve" href="made.html"><span class="disc" data-reel="cavern terraces city reef train aurora library"></span><span class="paper"><img src="shots/bare.webp" alt="" width="640" height="400" loading="lazy"><b>How it&rsquo;s made</b></span></a>
     </div>
-    <a class="btn main start" href="play.html" data-go>Start</a>
-    <p class="small">One minute to play. Seven for the real test. No sign-up.</p>
-    <a class="how" href="how.html">How it works, and what we don't know</a>
   </section>
 </main>
-<div class="shutter" aria-hidden="true"></div>
-<script src="start.js" defer></script>
-<script src="https://amogh-code.github.io/signature.js" defer></script>
+<!--foot start-->
 </body>
 </html>

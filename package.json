@@ -24,6 +24,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test \"packages/engine/test/*.test.ts\"",
     "e2e": "node apps/web/e2e/run.mjs",
+    "pages": "node apps/web/e2e/pages.mjs",
+    "pictures": "node tools/pictures.mjs",
     "publish-site": "sh tools/publish.sh"
   },
   "devDependencies": {

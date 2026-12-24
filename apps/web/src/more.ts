@@ -20,4 +20,4 @@ export function results(openTest: () => void): HTMLElement {
 }
 
 /** The way to the instruction sheet. */
-export const small = (): HTMLElement => h('section', { class: 'folds' }, h('a', { class: 'btn', href: 'how.html' }, 'How it works'), h('a', { href: 'https://github.com/amogh-code/cue-lab', target: '_blank', rel: 'noopener' }, 'Code and data'));
+export const small = (): HTMLElement => h('section', { class: 'folds' }, h('a', { class: 'btn', href: 'made.html' }, 'How it’s made'), h('a', { href: 'https://github.com/amogh-code/cue-lab', target: '_blank', rel: 'noopener' }, 'Code and data'));

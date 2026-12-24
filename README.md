@@ -6,6 +6,8 @@
 
 Pull the lever and words appear in little 3D worlds. Later, some of those worlds come back. A coin decides which. Then you see what came back with them.
 
+![Six real studies on a scale, three on each side](shots/scale.jpg)
+
 There is also a mind you can pull on, five famous experiments to guess, 16 places to walk into and 16 kinds of music to play. Everything is drawn and played by code in your browser. There are no photos, recordings, language models or servers.
 
 ## What is inside
@@ -19,9 +21,11 @@ There is also a mind you can pull on, five famous experiments to guess, 16 place
 | `packages/engine/src/mind` | A small memory model fitted to real recall lists |
 | `packages/engine/src/cues/place` | 16 places and a WebGL renderer |
 | `packages/engine/src/cues/tune` | 16 styles, a composer and a synthesiser |
-| `apps/web/index.html` | The start page: what a cue is, and what you do |
-| `apps/web/play.html` | The viewer, the test, the mind, the studies and the gallery |
-| `apps/web/how.html` | How it works, the sources, and what is not proven |
+| `apps/web/index.html` | [Home](https://amogh-code.github.io/cue-lab/): what a cue is, and Start |
+| `apps/web/product.html` | [Product](https://amogh-code.github.io/cue-lab/product.html): why the question is open, what you do, what you get |
+| `apps/web/about.html` | [About](https://amogh-code.github.io/cue-lab/about.html): our take, why it exists, what it can't do |
+| `apps/web/made.html` | [How it's made](https://amogh-code.github.io/cue-lab/made.html): a place drawn live, the checks, the choices, the sources |
+| `apps/web/play.html` | [The tool](https://amogh-code.github.io/cue-lab/play.html): the viewer, the test, the mind, the studies and the gallery |
 | `data` | Every submitted visit, and the totals |
 
 The engine has no runtime dependencies.
@@ -34,7 +38,7 @@ The engine has no runtime dependencies.
 * **Music.** Every instrument is within 12 cents of its note, and every loop has no click at its seam.
 * **The coin.** 3,000 dealt sessions: each side came up equally often, within chance.
 
-* **Smoothness.** 60 frames a second in Chrome on the start page and in every section without 3D, at laptop and phone size. The 3D places draw fewer pixels until they keep up, but have only been timed on a computer with no graphics card (30 to 40 a second).
+* **Smoothness.** 60 frames a second in Chrome on every page and section without 3D, at laptop and phone size. The 3D places draw fewer pixels until they keep up, but have only been timed on a computer with no graphics card (20 to 60 a second).
 
 Not checked: how well it works on real phones, or with a real smell kit in many homes.
 
@@ -47,7 +51,9 @@ npm install
 npm test
 npm run build        # writes apps/web/dist
 npm run dev          # http://localhost:4173
-npm run e2e          # plays the whole site in Chrome, needs Playwright
+npm run e2e          # plays the tool and the full test in Chrome, needs Playwright
+npm run pages        # tries every control on the other pages at seven screen sizes
+npm run pictures     # retakes the site's screenshots by playing it
 ```
 
 ## Data and credits

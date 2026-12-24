@@ -7,14 +7,14 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)(`${execSync('npm root -g').toString().trim()}/playwright`);
 const dist = new URL('../dist', import.meta.url).pathname, types = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', woff2: 'font/woff2', jpg: 'image/jpeg' };
-const server = http.createServer((q, r) => { let p = q.url.split('?')[0]; if (p.endsWith('/')) p += 'index.html'; if (p.includes('..') || !existsSync(dist + p)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': types[p.split('.').pop()] ?? 'text/plain' }).end(readFileSync(dist + p)); }).listen(4610);
+const server = http.createServer((q, r) => { let p = q.url.split('?')[0]; if (p.endsWith('/')) p += 'index.html'; if (p.includes('..') || !existsSync(dist + p)) { r.writeHead(404).end(); return; } r.writeHead(200, { 'content-type': types[p.split('.').pop()] ?? 'text/plain' }).end(readFileSync(dist + p)); }).listen(0);
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const only = process.argv[2]; // node run.mjs place
 const run = async (name, size, sense) => {
   if (only && only !== sense) return;
   const page = await (await browser.newContext(size)).newPage(), errors = []; page.on('pageerror', (e) => errors.push(String(e)));
   await page.addInitScript(() => { const A = window.AudioContext; window.heard = 0; window.AudioContext = class extends A { constructor(...a) { super(...a); window.heard++; } }; });
-  await page.goto('http://localhost:4610/?fast=1'); await page.waitForURL('**/play.html?fast=1'); await page.waitForSelector('.lever'); const text = (s) => page.locator(s).first().textContent();
+  await page.goto(`http://localhost:${server.address().port}/?fast=1`); await page.waitForURL('**/play.html?fast=1'); await page.waitForSelector('.lever'); const text = (s) => page.locator(s).first().textContent();
   assert.equal(await text('h1'), 'Pull the lever.');
   const seen = [];
   for (let i = 0; i < 9; i++) { await page.click('.lever'); await page.waitForTimeout(1300); if (i < 8) seen.push(await text('.hero .plate')); }
@@ -41,7 +41,7 @@ const run = async (name, size, sense) => {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways');
   console.log(`ok ${name}, ${sense}: ${typed} words typed, ${got} counted`); await page.close();
 };
-const LAPTOP = { viewport: { width: 1280, height: 800 } }, PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, AT = 'http://localhost:4610/';
+const LAPTOP = { viewport: { width: 1280, height: 800 } }, PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, AT = `http://localhost:${server.address().port}/`;
 /** The start page and the way in, the instruction sheet, and what happens when things go wrong. */
 const doors = async (name, size) => {
   if (only && only !== 'doors') return;
@@ -59,7 +59,7 @@ const doors = async (name, size) => {
   await page.route('**/data/results.json', (r) => r.abort()); await page.reload(); await page.waitForSelector('.sofar .btn'); assert.match(await text(page, '.sofar .btn'), /Try again/);
   await page.unroute('**/data/results.json'); await page.route('**/data/results.json', (r) => r.fulfill({ json: { sessions: 0, people: 0, left: 0, by: {} } })); await page.click('.sofar .btn'); await page.waitForSelector('.odo:not(.wait)'); assert.match(await text(page, '.sofar .btn'), /first/);
   await page.route('**/app.js', (r) => r.abort()); await page.goto(`${AT}play.html`); await page.waitForSelector('.boot.stuck .btn'); await page.unroute('**/app.js');
-  await page.goto(`${AT}how.html`); assert.equal(await page.locator('.sources li').count(), 9); await fits('How it works'); assert.deepEqual(errors, []);
+  await page.goto(`${AT}play.html#studies`); await page.reload(); await page.waitForSelector('#studies'); await fits('the tool'); assert.deepEqual(errors, []);
   console.log(`ok ${name}: start page, skip, sound, leaving, a scoreboard that is down, a page that will not load`); await context.close();
 };
 const text = (page, s) => page.locator(s).first().textContent();

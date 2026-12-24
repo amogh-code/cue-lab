@@ -49,7 +49,7 @@ export function hero(openTest: () => void): HTMLElement {
   const box = wordEntry(() => words);
   function recall(): void {
     mode('recall'); say.textContent = 'Which words can you remember?'; box.clear();
-    const done = h('button', { type: 'button', class: 'btn wide', on: { click: () => { box.flush(); first = new Set(scoreRecall(box.typed, words).recalled.keys()); mode('again'); shown = -1; void nextBack(); } } }, "That's all I have");
+    const done = h('button', { type: 'button', class: 'btn wide', on: { click: () => { box.flush(); first = new Set(scoreRecall(box.typed, words).recalled.keys()); mode('again'); shown = -1; void nextBack(); } } }, 'That’s all I have');
     box.onadd = box.onempty = null; swap(glass, h('div', { class: 'ask' }, box.el, done)); box.field.focus({ preventScroll: true });
   }
 

@@ -16,6 +16,10 @@
       "say": "The whole idea, in one reel"
     },
     {
+      "src": "shots/scale.jpg",
+      "say": "Six real studies on a scale"
+    },
+    {
       "src": "shots/viewer.jpg",
       "say": "Pull the lever"
     },
@@ -34,13 +38,18 @@
     {
       "src": "shots/places.jpg",
       "say": "16 places to step into"
+    },
+    {
+      "src": "shots/drawing.jpg",
+      "say": "Watch a place being drawn"
     }
   ],
   "use": [
     "Press Start and pull the lever. Remember each word. It takes a minute.",
     "Take the real test with a place, a tune or a smell. It takes seven minutes.",
     "Pull on the mind in the middle of the page and watch its words light up.",
-    "Drag the missing bar in five famous experiments, then see the truth."
+    "Drop six real studies on a scale on the Product page. See if science agrees.",
+    "Play an easy test against ours on the About page, and catch the easy one fooling you."
   ],
   "built": [
     "Every place is drawn and every tune is played by code as you watch, with no photos, recordings or language models.",
@@ -115,7 +124,7 @@
   "limits": [
     "Nobody has been counted yet, so it has no results of its own.",
     "One visit is a noisy hint about you, not a measurement.",
-    "It was tested in a desktop browser set to phone sizes, not on real phones. The 3D places have not been timed on a real graphics card.",
+    "It was tested in Chrome on a computer set to phone, tablet and laptop sizes, not on real phones, Safari or Firefox. The 3D places have not been timed on a real graphics card.",
     "A picture on a screen is a weak kind of place, and smells depend on your kitchen.",
     "No ethics board has reviewed it. It is a hobby project for adults."
   ]
