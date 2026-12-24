@@ -1,6 +1,9 @@
 {
   "title": "Cue Lab",
   "words": "Memory cues",
+  "line": "Find out whether a place, a tune or a smell can bring a memory back for you.",
+  "section": "learn",
+  "wow": 1,
   "play": "play.html",
   "what": [
     "A cue is anything that brings a memory back: a place, a tune, a smell. Pull the lever on a toy picture viewer and find out if cues work on you.",
